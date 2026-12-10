@@ -69,7 +69,49 @@
     };
   };
 
+  const INITIAL_EVENTS_MAP = new Map((window.INITIAL_EVENTS || []).map((ev) => [ev.id, ev]));
+  const PATCHABLE_FIELDS = [
+    'customStartUtc', 'customDurationMinutes', 'offsetMinutes', 'excludedDates',
+    'pendingOfficialStartUtc', 'autoUpdatedFromUtc',
+    'title', 'location', 'memo', 'url', 'repeat', 'repeatUntil', 'isAllDay',
+    'category', 'series', 'eventGroup', 'gender', 'raceClass'
+  ];
+
   let state = loadState();
+
+  function applyOfficialMerge(savedMap, startCache, customList, deletedIds) {
+    const deletedSet = new Set(deletedIds || []);
+    const mergedEvents = [];
+    for (const initEv of window.INITIAL_EVENTS || []) {
+      if (deletedSet.has(initEv.id)) continue;
+      const next = JSON.parse(JSON.stringify(initEv));
+      const patch = savedMap.get(initEv.id);
+      if (patch) {
+        for (const f of PATCHABLE_FIELDS) {
+          if (patch[f] !== undefined) next[f] = patch[f];
+        }
+        if (next.pendingOfficialStartUtc && next.pendingOfficialStartUtc === initEv.autoStartUtc) {
+          // 既に通知済みか未確認なら保持
+        }
+      }
+      const prevStart = (patch && patch.autoStartUtc) || (startCache && startCache[initEv.id]);
+      const officialChanged = prevStart && initEv.autoStartUtc && prevStart !== initEv.autoStartUtc;
+      if (officialChanged) {
+        if (next.customStartUtc || next.offsetMinutes) {
+          next.pendingOfficialStartUtc = initEv.autoStartUtc;
+        } else {
+          next.autoUpdatedFromUtc = prevStart;
+        }
+      }
+      mergedEvents.push(next);
+    }
+    for (const ce of customList || []) {
+      if (ce && ce.id && !INITIAL_EVENTS_MAP.has(ce.id)) {
+        mergedEvents.push(ce);
+      }
+    }
+    return mergedEvents;
+  }
 
   function loadState() {
     try {
@@ -77,6 +119,10 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         const merged = { ...defaultState(), ...parsed };
+        delete merged.customEvents;
+        delete merged.officialPatches;
+        delete merged.officialStartCache;
+
         const defs = window.DEFAULT_SYNC_SETTINGS || {};
         const curSync = { ...(merged.syncSettings || {}) };
         for (const [k, defS] of Object.entries(defs)) {
@@ -93,49 +139,20 @@
         }
         merged.syncSettings = curSync;
 
-        // GitHub上の最新公式イベント(INITIAL_EVENTS)と、端末内の個人予定・手動編集をスマートマージ
-        if (Array.isArray(parsed.events)) {
-          const deletedSet = new Set(merged.deletedOfficialIds || []);
-          const savedById = new Map();
+        if (Array.isArray(parsed.customEvents)) {
+          // 省容量形式の読み込み
+          const patchMap = new Map((parsed.officialPatches || []).map((p) => [p.id, p]));
+          merged.events = applyOfficialMerge(patchMap, parsed.officialStartCache, parsed.customEvents, merged.deletedOfficialIds);
+        } else if (Array.isArray(parsed.events)) {
+          // 旧形式からの自動移行
+          const savedMap = new Map();
+          const customList = [];
           for (const se of parsed.events) {
-            if (se && se.id) savedById.set(se.id, se);
+            if (!se || !se.id) continue;
+            if (INITIAL_EVENTS_MAP.has(se.id)) savedMap.set(se.id, se);
+            else customList.push(se);
           }
-          const officialIds = new Set();
-          const mergedEvents = [];
-          for (const initEv of window.INITIAL_EVENTS || []) {
-            officialIds.add(initEv.id);
-            if (deletedSet.has(initEv.id)) continue;
-            const saved = savedById.get(initEv.id);
-            if (!saved) {
-              mergedEvents.push(JSON.parse(JSON.stringify(initEv)));
-              continue;
-            }
-            const next = JSON.parse(JSON.stringify(initEv));
-            if (saved.customStartUtc) next.customStartUtc = saved.customStartUtc;
-            if (saved.customDurationMinutes != null) next.customDurationMinutes = saved.customDurationMinutes;
-            if (saved.offsetMinutes) next.offsetMinutes = saved.offsetMinutes;
-            if (saved.excludedDates) next.excludedDates = saved.excludedDates;
-            if (saved.pendingOfficialStartUtc && saved.pendingOfficialStartUtc !== initEv.autoStartUtc) {
-              next.pendingOfficialStartUtc = saved.pendingOfficialStartUtc;
-            }
-            const officialChanged = saved.autoStartUtc && initEv.autoStartUtc && saved.autoStartUtc !== initEv.autoStartUtc;
-            if (officialChanged) {
-              if (saved.customStartUtc || saved.offsetMinutes) {
-                next.pendingOfficialStartUtc = initEv.autoStartUtc;
-              } else {
-                next.autoUpdatedFromUtc = saved.autoStartUtc;
-              }
-            } else if (saved.autoUpdatedFromUtc) {
-              next.autoUpdatedFromUtc = saved.autoUpdatedFromUtc;
-            }
-            mergedEvents.push(next);
-          }
-          for (const se of parsed.events) {
-            if (se && !officialIds.has(se.id)) {
-              mergedEvents.push(se);
-            }
-          }
-          merged.events = mergedEvents;
+          merged.events = applyOfficialMerge(savedMap, null, customList, merged.deletedOfficialIds);
         }
 
         return merged;
@@ -153,7 +170,36 @@
   function saveState() {
     invalidateEventsCache();
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const customEvents = [];
+      const officialPatches = [];
+      const officialStartCache = {};
+      for (const initEv of window.INITIAL_EVENTS || []) {
+        if (initEv.autoStartUtc) officialStartCache[initEv.id] = initEv.autoStartUtc;
+      }
+      for (const ev of state.events || []) {
+        const initEv = INITIAL_EVENTS_MAP.get(ev.id);
+        if (!initEv) {
+          customEvents.push(ev);
+          continue;
+        }
+        const patch = {};
+        let hasDiff = false;
+        for (const f of PATCHABLE_FIELDS) {
+          const curVal = ev[f];
+          const initVal = initEv[f];
+          if (curVal !== undefined && JSON.stringify(curVal) !== JSON.stringify(initVal)) {
+            patch[f] = curVal;
+            hasDiff = true;
+          }
+        }
+        if (hasDiff) {
+          patch.id = ev.id;
+          officialPatches.push(patch);
+        }
+      }
+      const toSave = { ...state, customEvents, officialPatches, officialStartCache };
+      delete toSave.events;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
     } catch (e) {}
   }
 
