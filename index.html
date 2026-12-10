@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>MyCal - スポーツ＆自分スケジュール</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css?v=53" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar (iOS Style) -->
+    <header class="ios-header" id="ios-header">
+      <div class="header-left">
+        <button class="header-back-btn hidden" id="header-back-btn" aria-label="戻る">
+          <svg width="11" height="20" viewBox="0 0 11 20" fill="none">
+            <path d="M9.5 1.5L1.5 10L9.5 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="header-back-label">12月</span>
+        </button>
+        <h1 class="header-title" id="header-title">2026年12月</h1>
+      </div>
+
+      <div class="header-right">
+        <!-- 1: リスト表示切り替え (メインのみ) -->
+        <button class="icon-btn" id="toggle-list-btn" title="リスト表示切替" aria-label="リスト表示切替">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <circle cx="4" cy="6" r="1" fill="currentColor"></circle>
+            <circle cx="4" cy="12" r="1" fill="currentColor"></circle>
+            <circle cx="4" cy="18" r="1" fill="currentColor"></circle>
+          </svg>
+        </button>
+
+        <!-- 変更通知欄ボタン -->
+        <button class="icon-btn notif-btn" id="open-notif-btn" title="更新通知" aria-label="更新通知">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-badge hidden" id="notif-badge">0</span>
+        </button>
+
+        <!-- 予定追加ボタン (自分タブ等) -->
+        <button class="icon-btn" id="add-event-btn" title="予定を追加" aria-label="予定を追加">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+
+        <!-- 設定サイドメニューボタン -->
+        <button class="icon-btn" id="open-settings-btn" title="設定" aria-label="設定">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- タイムゾーン情報バー (テスト中でも現在タイムゾーンが分かるよう控えめに表示) -->
+    <div class="tz-status-bar" id="tz-status-bar">
+      <span id="tz-label">JST (Asia/Tokyo)</span>
+      <span class="view-badge" id="view-badge">1日表示</span>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content"></main>
+
+    <!-- Bottom Tab Bar (まとめ / 自分 / その他) -->
+    <nav class="ios-tabbar" id="ios-tabbar">
+      <button class="tab-btn active" data-tab="all">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>まとめ</span>
+      </button>
+      <button class="tab-btn" data-tab="personal">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>自分</span>
+      </button>
+      <button class="tab-btn" data-tab="sports">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>その他</span>
+      </button>
+    </nav>
+
+    <!-- Side Settings Drawer (右からスライド) -->
+    <div class="drawer-backdrop hidden" id="drawer-backdrop"></div>
+    <aside class="settings-drawer" id="settings-drawer" aria-hidden="true">
+      <div class="drawer-header">
+        <h2>設定</h2>
+        <button class="text-btn" id="close-settings-btn">完了</button>
+      </div>
+      <div class="drawer-body" id="settings-body"></div>
+    </aside>
+
+    <!-- Event Detail / Edit Modal -->
+    <div class="modal-backdrop hidden" id="event-modal-backdrop">
+      <div class="ios-modal" id="event-modal"></div>
+    </div>
+
+    <!-- ICS Import Modal -->
+    <div class="modal-backdrop hidden" id="ics-modal-backdrop">
+      <div class="ios-modal" id="ics-modal"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="ios-toast hidden" id="ios-toast"></div>
+  </div>
+
+  <script src="nfl_2026_data.js?v=52"></script>
+  <script src="ncaa_2026_data.js?v=52"></script>
+  <script src="f1_2026_2027_data.js?v=52"></script>
+  <script src="f2_f3_2026_2027_data.js?v=52"></script>
+  <script src="sf_2027_data.js?v=52"></script>
+  <script src="supergt_2027_data.js?v=52"></script>
+  <script src="formulae_2027_data.js?v=52"></script>
+  <script src="wec_2027_data.js?v=52"></script>
+  <script src="indycar_2027_data.js?v=52"></script>
+  <script src="imsa_2027_data.js?v=52"></script>
+  <script src="nascar_2026_2027_data.js?v=52"></script>
+  <script src="wrc_2027_data.js?v=52"></script>
+  <script src="gt_race_2027_data.js?v=52"></script>
+  <script src="cycling_2027_data.js?v=52"></script>
+  <script src="motogp_2026_2027_data.js?v=52"></script>
+  <script src="jp_college_2026_data.js?v=52"></script>
+  <script src="data.js?v=52"></script>
+  <script src="app.js?v=53"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

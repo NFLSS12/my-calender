@@ -1,0 +1,18 @@
+{
+  "name": "My Sports & Personal Calendar",
+  "short_name": "MyCal",
+  "description": "NFL・モータースポーツ・サイクル・自分の予定をまとめたiPhone純正風スケジュールアプリ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23ffffff'/%3E%3Crect x='0' y='0' width='180' height='52' rx='40' fill='%23ff3b30'/%3E%3Crect x='0' y='26' width='180' height='26' fill='%23ff3b30'/%3E%3Ctext x='90' y='136' font-family='-apple-system, sans-serif' font-size='84' font-weight='700' text-anchor='middle' fill='%231c1c1e'%3E9%3C/text%3E%3C/svg%3E",
+      "sizes": "180x180",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
