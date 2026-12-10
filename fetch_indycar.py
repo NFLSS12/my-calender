@@ -1,3 +1,4 @@
+import os
 import urllib.request
 import re
 import json
@@ -248,7 +249,7 @@ def main():
                 'source': 'IndyCar 2027予想（2026参考）',
             })
 
-    out_path = r'c:\antigravity create\my-calendar-pwa\indycar_2027_data.js'
+    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'indycar_2027_data.js')
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write('// Auto-generated IndyCar 2027 schedule (based on 2026 sessions & broadcasts)\n')
         f.write('window.INDYCAR_2027_EVENTS = ')

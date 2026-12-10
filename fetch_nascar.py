@@ -1,3 +1,4 @@
+import os
 import urllib.request
 import json
 from datetime import datetime, timedelta, timezone
@@ -124,7 +125,7 @@ def main():
                 'source': f'NASCAR公式 ({yr}{"予想" if is_est else ""})',
             })
 
-    out_path = r'c:\antigravity create\my-calendar-pwa\nascar_2026_2027_data.js'
+    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nascar_2026_2027_data.js')
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write('// Auto-generated NASCAR Cup Series 2026 & 2027 Race schedules\n')
         f.write('window.NASCAR_2026_2027_EVENTS = ')

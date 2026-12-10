@@ -1,3 +1,4 @@
+import os
 import urllib.request
 import re
 import json
@@ -236,7 +237,7 @@ def main():
     )
 
     all_events = f2_2026 + f3_2026 + f2_2027 + f3_2027
-    out_path = r'c:\antigravity create\my-calendar-pwa\f2_f3_2026_2027_data.js'
+    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'f2_f3_2026_2027_data.js')
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write('// Auto-generated FIA F2 & F3 2026 (actual) & 2027 (estimated from 2026) schedules\n')
         f.write('window.F2_F3_2026_2027_EVENTS = ')

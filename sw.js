@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mycal-pwa-v53';
+const CACHE_NAME = 'mycal-pwa-v55';
 const ASSETS = [
   './',
   './index.html',

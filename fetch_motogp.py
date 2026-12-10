@@ -1,3 +1,4 @@
+import os
 import urllib.request
 import json
 from datetime import datetime, timezone
@@ -147,7 +148,7 @@ def main():
 
         print(f'MotoGP {yr}: {yr_count} events')
 
-    out_path = r'c:\antigravity create\my-calendar-pwa\motogp_2026_2027_data.js'
+    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motogp_2026_2027_data.js')
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write('// Auto-generated from MotoGP Official Calendar API (2026 & 2027)\n')
         f.write('window.MOTOGP_2026_2027_EVENTS = ')

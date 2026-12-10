@@ -1,3 +1,4 @@
+import os
 import urllib.request
 import re
 import json
@@ -150,7 +151,7 @@ def main():
                 print(f"Warn {gp_url}: {e}")
 
     all_events.sort(key=lambda x: x['autoStartUtc'])
-    out_path = r'c:\antigravity create\my-calendar-pwa\f1_2026_2027_data.js'
+    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'f1_2026_2027_data.js')
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write('// Auto-generated from Formula1.com\n')
         f.write('window.F1_2026_2027_EVENTS = ')

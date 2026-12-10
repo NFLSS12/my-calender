@@ -1,3 +1,4 @@
+import os
 import urllib.request
 import re
 import json
@@ -314,7 +315,7 @@ def main():
     all_items = top8 + po + kansai
     all_items.sort(key=lambda x: x['autoStartUtc'])
 
-    out_path = r'c:\antigravity create\my-calendar-pwa\jp_college_2026_data.js'
+    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'jp_college_2026_data.js')
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write('// Auto-generated from KCFA and Kansai Collegiate American Football Association\n')
         f.write('window.JP_COLLEGE_2026_EVENTS = ')

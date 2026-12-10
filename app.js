@@ -3,18 +3,23 @@
   const HOUR_HEIGHT = 60;
 
   // ---------- 状態管理 ----------
-  const defaultState = () => ({
-    activeTab: 'all', // 'all' | 'personal' | 'sports'
-    mainView: 'day', // 'day' (2) | 'multiday' (3) | 'month' (4)
-    isListMode: false, // 1: リスト表示切替
-    selectedSportCategory: null, // null or 'football' | 'motorsport' | 'cycling' | 'other'
-    selectedSeriesFilter: 'すべて',
-    selectedSeasonFilter: String(new Date().getFullYear()),
-    selectedCyclingClassFilter: 'すべて',
-    selectedGroupFilter: 'auto',
-    sportDetailStyle: 'date', // 'date' (日付順) | 'grouped' (大会・イベントカード別)
-    selectedDateStr: '2026-12-09', // YYYY-MM-DD (表示タイムゾーン基準)
-    monthCursor: { year: 2026, month: 11 }, // 0-indexed (11 = 12月)
+  const defaultState = () => {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = now.getMonth();
+    const d = String(now.getDate()).padStart(2, '0');
+    return {
+      activeTab: 'all', // 'all' | 'personal' | 'sports'
+      mainView: 'day', // 'day' (2) | 'multiday' (3) | 'month' (4)
+      isListMode: false, // 1: リスト表示切替
+      selectedSportCategory: null, // null or 'football' | 'motorsport' | 'cycling' | 'other'
+      selectedSeriesFilter: 'すべて',
+      selectedSeasonFilter: String(y),
+      selectedCyclingClassFilter: 'すべて',
+      selectedGroupFilter: 'auto',
+      sportDetailStyle: 'date', // 'date' (日付順) | 'grouped' (大会・イベントカード別)
+      selectedDateStr: `${y}-${String(m + 1).padStart(2, '0')}-${d}`, // YYYY-MM-DD (表示タイムゾーン基準)
+      monthCursor: { year: y, month: m }, // 0-indexed
     timezoneMode: 'auto', // 'auto' | 'Asia/Tokyo' | 'America/New_York' | 'America/Los_Angeles' | 'Europe/London'
     overlapStyle: 'cascade', // 'cascade' (Googleカレンダー風重ね) | 'split' (均等分割)
     groupDenseFootball: true, // アメフト3試合以上の時間帯まとめ
@@ -60,7 +65,8 @@
     durationRules: JSON.parse(JSON.stringify(window.DEFAULT_DURATION_RULES)),
     syncSettings: JSON.parse(JSON.stringify(window.DEFAULT_SYNC_SETTINGS)),
     events: JSON.parse(JSON.stringify(window.INITIAL_EVENTS))
-  });
+    };
+  };
 
   let state = loadState();
 
@@ -3658,6 +3664,7 @@
   function openIcsImportModal() {
     let items = [...window.SAMPLE_ICS_ITEMS];
     let selectedCats = new Set(['プライベート']);
+    let customSeriesOverride = '';
 
     const renderIcsContent = () => {
       const cats = [...new Set(items.map((i) => i.icsCategory))];
@@ -3669,11 +3676,15 @@
           <button class="text-btn" id="close-ics-modal">閉じる</button>
         </div>
         <p style="font-size:12px;color:#48484a;margin-top:0;">
-          iCloudカレンダー等から書き出した <code>.ics</code> ファイルから、欲しいカテゴリーだけ選んで1回取り込みます。
+          iCloudカレンダー等から書き出した <code>.ics</code> ファイルから、予定名・開始/終了時間・場所（名前）・繰り返しを取り込みます。
         </p>
         <div class="form-field">
           <label>実際の .ics ファイルを選択（または下のサンプルでテスト）</label>
-          <input type="file" id="ics-file-input" accept=".ics" />
+          <input type="file" id="ics-file-input" accept=".ics,text/calendar" />
+        </div>
+        <div class="form-field">
+          <label>取り込む分類名（空欄ならファイル内のカレンダー名を使用）</label>
+          <input type="text" id="ics-series-override" value="${escapeHtml(customSeriesOverride)}" placeholder="例: 仕事 / プライベート / 学校" />
         </div>
         <div style="margin:10px 0;">
           <div style="font-size:12px;font-weight:700;margin-bottom:6px;">取り込むカテゴリーを選択：</div>
@@ -3690,16 +3701,23 @@
               .join('')}
           </div>
         </div>
-        <div style="max-height:180px;overflow-y:auto;border:1px solid #e5e5ea;border-radius:10px;margin:10px 0;">
+        <div style="max-height:200px;overflow-y:auto;border:1px solid #e5e5ea;border-radius:10px;margin:10px 0;">
           ${
             filtered.length
               ? filtered
                   .map((it) => {
                     const p = getZonedParts(it.startUtc);
+                    const endP = getZonedParts(new Date(new Date(it.startUtc).getTime() + (it.durationMinutes || 60) * 60000).toISOString());
+                    const timeDisp = it.isAllDay ? `${p.dateStr} 終日` : `${p.dateStr} ${p.timeStr}〜${endP.timeStr}`;
+                    const repDisp = it.repeat && it.repeat !== 'none' ? ` · 🔁${getRepeatLabel(it.repeat, it.repeatUntil)}` : '';
+                    const locDisp = it.location ? ` · 📍${it.location}` : '';
                     return `
-                    <div style="padding:8px 10px;border-bottom:0.5px solid #e5e5ea;font-size:12px;display:flex;justify-content:space-between;">
-                      <span><b>${escapeHtml(it.title)}</b> (${escapeHtml(it.icsCategory)})</span>
-                      <span style="color:#8e8e93;">${p.dateStr} ${p.timeStr}</span>
+                    <div style="padding:8px 10px;border-bottom:0.5px solid #e5e5ea;font-size:12px;display:flex;flex-direction:column;gap:2px;">
+                      <div style="display:flex;justify-content:space-between;gap:8px;">
+                        <span><b>${escapeHtml(it.title)}</b> <span style="color:#8e8e93;">(${escapeHtml(customSeriesOverride.trim() || it.icsCategory)})</span></span>
+                        <span style="color:#8e8e93;white-space:nowrap;">${escapeHtml(timeDisp)}</span>
+                      </div>
+                      ${locDisp || repDisp ? `<div style="font-size:11px;color:#636366;">${escapeHtml((locDisp + repDisp).replace(/^ · /, ''))}</div>` : ''}
                     </div>
                   `;
                   })
@@ -3713,6 +3731,9 @@
       `;
 
       document.getElementById('close-ics-modal').onclick = () => closeModalBackdrop(icsModalBackdrop);
+      document.getElementById('ics-series-override').oninput = (e) => {
+        customSeriesOverride = e.target.value;
+      };
       icsModal.querySelectorAll('[data-ics-cat]').forEach((cb) => {
         cb.onchange = () => {
           if (cb.checked) selectedCats.add(cb.dataset.icsCat);
@@ -3737,18 +3758,22 @@
       };
 
       document.getElementById('confirm-ics-import').onclick = () => {
+        const overrideName = (document.getElementById('ics-series-override')?.value || '').trim();
         for (const it of filtered) {
           if (state.events.some((e) => e.id === it.id)) continue;
           state.events.push({
             id: it.id,
             category: 'personal',
-            series: it.icsCategory,
+            series: overrideName || it.icsCategory,
             eventGroup: '自分の予定',
             title: it.title,
             autoStartUtc: it.startUtc,
             durationRule: 'custom',
-            durationMinutes: it.durationMinutes,
+            durationMinutes: it.durationMinutes || 60,
+            isAllDay: Boolean(it.isAllDay),
             location: it.location || '',
+            repeat: it.repeat || 'none',
+            repeatUntil: it.repeatUntil || '',
             source: 'iCloud取込'
           });
         }
@@ -3763,24 +3788,146 @@
     renderIcsContent();
   }
 
+  function decodeIcsText(str) {
+    return String(str || '')
+      .replace(/\\n|\\N/g, '\n')
+      .replace(/\\,/g, ',')
+      .replace(/\\;/g, ';')
+      .replace(/\\\\/g, '\\')
+      .trim();
+  }
+
+  function extractIcsLocationName(rawLoc) {
+    const decoded = decodeIcsText(rawLoc);
+    if (!decoded) return '';
+    // 1行目（施設名・スポット名）を優先し、郵便番号やカンマ以降の住所を落とす
+    let line = decoded.split(/\r?\n/)[0].trim();
+    line = line.replace(/\s*〒\d{3}-?\d{4}.*$/, '').trim();
+    if (line.includes(',')) {
+      const head = line.split(',')[0].trim();
+      if (head.length >= 2) line = head;
+    }
+    return line;
+  }
+
+  function resolveSafeIcsTimeZone(tzid) {
+    if (!tzid) return getActiveTimeZone();
+    const clean = tzid.replace(/^"|"$/g, '').trim();
+    try {
+      new Intl.DateTimeFormat('en-CA', { timeZone: clean });
+      return clean;
+    } catch {
+      if (/tokyo|japan/i.test(clean)) return 'Asia/Tokyo';
+      return getActiveTimeZone();
+    }
+  }
+
+  function parseIcsDateProp(propLine) {
+    if (!propLine) return null;
+    const colonIdx = propLine.indexOf(':');
+    if (colonIdx === -1) return null;
+    const meta = propLine.slice(0, colonIdx);
+    const val = propLine.slice(colonIdx + 1).trim();
+    const tzMatch = meta.match(/TZID=([^;]+)/i);
+    const tz = resolveSafeIcsTimeZone(tzMatch ? tzMatch[1] : '');
+
+    // 終日: YYYYMMDD
+    if (/^\d{8}$/.test(val)) {
+      const ds = `${val.slice(0, 4)}-${val.slice(4, 6)}-${val.slice(6, 8)}`;
+      return { utcIso: zonedLocalToUtcIso(ds, '00:00', tz), isAllDay: true, dateStr: ds };
+    }
+    // UTC: YYYYMMDDTHHMMSSZ
+    if (/^\d{8}T\d{6}Z$/.test(val)) {
+      const iso = `${val.slice(0, 4)}-${val.slice(4, 6)}-${val.slice(6, 8)}T${val.slice(9, 11)}:${val.slice(11, 13)}:${val.slice(13, 15)}Z`;
+      return { utcIso: iso, isAllDay: false, dateStr: iso.slice(0, 10) };
+    }
+    // ローカル / TZID: YYYYMMDDTHHMMSS
+    if (/^\d{8}T\d{6}$/.test(val)) {
+      const ds = `${val.slice(0, 4)}-${val.slice(4, 6)}-${val.slice(6, 8)}`;
+      const ts = `${val.slice(9, 11)}:${val.slice(11, 13)}`;
+      return { utcIso: zonedLocalToUtcIso(ds, ts, tz), isAllDay: false, dateStr: ds };
+    }
+    return null;
+  }
+
+  function parseIcsRrule(rruleLine, startDateStr) {
+    if (!rruleLine) return { repeat: 'none', repeatUntil: '' };
+    const raw = rruleLine.replace(/^RRULE:/i, '').trim();
+    const parts = {};
+    for (const seg of raw.split(';')) {
+      const [k, v] = seg.split('=');
+      if (k && v) parts[k.toUpperCase()] = v.toUpperCase();
+    }
+    let repeat = 'none';
+    if (parts.FREQ === 'DAILY') repeat = 'daily';
+    else if (parts.FREQ === 'WEEKLY') {
+      const byday = (parts.BYDAY || '').split(',').sort().join(',');
+      repeat = byday === 'FR,MO,TH,TU,WE' ? 'weekdays' : 'weekly';
+    } else if (parts.FREQ === 'MONTHLY') repeat = 'monthly';
+
+    let repeatUntil = '';
+    if (parts.UNTIL && /^\d{8}/.test(parts.UNTIL)) {
+      const u = parts.UNTIL;
+      repeatUntil = `${u.slice(0, 4)}-${u.slice(4, 6)}-${u.slice(6, 8)}`;
+    } else if (parts.COUNT && startDateStr && repeat !== 'none') {
+      const cnt = Math.max(1, parseInt(parts.COUNT, 10) || 1);
+      if (repeat === 'daily') repeatUntil = addDays(startDateStr, cnt - 1);
+      else if (repeat === 'weekly') repeatUntil = addDays(startDateStr, (cnt - 1) * 7);
+      else if (repeat === 'weekdays') repeatUntil = addDays(startDateStr, Math.ceil((cnt - 1) * 1.45));
+      else if (repeat === 'monthly') {
+        const dt = new Date(startDateStr + 'T00:00:00Z');
+        dt.setUTCMonth(dt.getUTCMonth() + (cnt - 1));
+        repeatUntil = dt.toISOString().slice(0, 10);
+      }
+    }
+    return { repeat, repeatUntil };
+  }
+
   function parseSimpleIcs(text) {
-    const blocks = text.split('BEGIN:VEVENT').slice(1);
+    // RFC 5545 折り返し行を結合
+    const unfolded = String(text || '').replace(/\r?\n[ \t]/g, '');
+    const headerPart = unfolded.split('BEGIN:VEVENT')[0] || '';
+    const calNameMatch = headerPart.match(/^X-WR-CALNAME:(.*)$/m);
+    const defaultCalName = calNameMatch ? decodeIcsText(calNameMatch[1]) : 'iPhone取込';
+
+    const blocks = unfolded.split('BEGIN:VEVENT').slice(1);
     const results = [];
     blocks.forEach((b, idx) => {
-      const summary = (b.match(/SUMMARY:(.*)/)?.[1] || '予定').trim();
-      const dtstart = (b.match(/DTSTART[^:]*:(.*)/)?.[1] || '').trim();
-      const cat = (b.match(/CATEGORIES:(.*)/)?.[1] || 'iPhone取込').trim();
-      if (/^\d{8}T\d{6}Z$/.test(dtstart)) {
-        const iso = `${dtstart.slice(0, 4)}-${dtstart.slice(4, 6)}-${dtstart.slice(6, 8)}T${dtstart.slice(9, 11)}:${dtstart.slice(11, 13)}:${dtstart.slice(13, 15)}Z`;
-        results.push({
-          id: `ics-file-${Date.now()}-${idx}`,
-          icsCategory: cat,
-          title: summary,
-          startUtc: iso,
-          durationMinutes: 60,
-          location: ''
-        });
+      const lines = b.split(/\r?\n/);
+      const findLine = (prefix) => lines.find((l) => l.toUpperCase().startsWith(prefix));
+      const summaryLine = findLine('SUMMARY:');
+      const dtstartLine = lines.find((l) => /^DTSTART([:;])/i.test(l));
+      const dtendLine = lines.find((l) => /^DTEND([:;])/i.test(l));
+      const locLine = findLine('LOCATION:');
+      const catLine = findLine('CATEGORIES:');
+      const rruleLine = findLine('RRULE:');
+
+      const startParsed = parseIcsDateProp(dtstartLine);
+      if (!startParsed) return;
+
+      const endParsed = parseIcsDateProp(dtendLine);
+      let durationMinutes = startParsed.isAllDay ? 1440 : 60;
+      if (endParsed) {
+        const diffMin = Math.round((new Date(endParsed.utcIso).getTime() - new Date(startParsed.utcIso).getTime()) / 60000);
+        if (diffMin > 0) durationMinutes = diffMin;
       }
+
+      const title = summaryLine ? decodeIcsText(summaryLine.slice('SUMMARY:'.length)) : '予定';
+      const location = locLine ? extractIcsLocationName(locLine.slice('LOCATION:'.length)) : '';
+      const cat = catLine ? decodeIcsText(catLine.slice('CATEGORIES:'.length)).split(',')[0].trim() : defaultCalName;
+      const rep = parseIcsRrule(rruleLine, startParsed.dateStr);
+
+      results.push({
+        id: `ics-file-${Date.now()}-${idx}`,
+        icsCategory: cat || defaultCalName,
+        title: title || '予定',
+        startUtc: startParsed.utcIso,
+        durationMinutes,
+        isAllDay: startParsed.isAllDay,
+        location,
+        repeat: rep.repeat,
+        repeatUntil: rep.repeatUntil
+      });
     });
     return results;
   }
@@ -3907,6 +4054,11 @@
       mainEl.classList.add('anim-tab-switch');
     });
   });
+
+  // 起動時は毎回「今日の日付」を表示する
+  const initTodayParts = getZonedParts(new Date().toISOString());
+  state.selectedDateStr = initTodayParts.dateStr;
+  state.monthCursor = { year: initTodayParts.year, month: initTodayParts.month };
 
   // 初期描画
   render();

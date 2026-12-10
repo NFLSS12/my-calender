@@ -1,3 +1,4 @@
+import os
 import urllib.request
 import json
 from datetime import datetime, timezone, timedelta
@@ -145,7 +146,7 @@ def main():
             pass
 
     all_items.sort(key=lambda x: x['autoStartUtc'])
-    out_path = r'c:\antigravity create\my-calendar-pwa\nfl_2026_data.js'
+    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nfl_2026_data.js')
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write('// Auto-generated from ESPN NFL Scoreboard API\n')
         f.write('window.NFL_2026_EVENTS = ')
