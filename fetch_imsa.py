@@ -1,7 +1,30 @@
+import os
+import re
 import json
+import urllib.request
 from datetime import datetime, timedelta, timezone
 
-IMSA_URL = 'https://www.imsa.com/weathertech/weathertech-2027-schedule/'
+IMSA_URL = 'https://www.motorsport.com/imsa/schedule/2027/'
+UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'}
+
+
+def fetch_motorsport_imsa_events():
+    try:
+        req = urllib.request.Request(IMSA_URL, headers=UA)
+        html = urllib.request.urlopen(req, timeout=15).read().decode('utf-8', 'ignore')
+        found = []
+        for m in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', html, re.S):
+            if 'SportsEvent' not in m:
+                continue
+            data = json.loads(m)
+            graph = data.get('@graph', data if isinstance(data, list) else [data])
+            for item in graph:
+                if isinstance(item, dict) and item.get('@type') == 'SportsEvent':
+                    found.append(item)
+        return found
+    except Exception as e:
+        print(f'Warning: failed to fetch Motorsport.com IMSA: {e}')
+        return []
 
 
 def et_to_utc_str(year, month, day, hour, minute):
@@ -212,7 +235,9 @@ def main():
                 }
             events.append(ev)
 
-    out_path = r'c:\antigravity create\my-calendar-pwa\imsa_2027_data.js'
+    live_events = fetch_motorsport_imsa_events()
+    print(f'Fetched {len(live_events)} SportsEvent entries from Motorsport.com IMSA')
+    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'imsa_2027_data.js')
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write('// Auto-generated IMSA WeatherTech SportsCar Championship 2027 schedule\n')
         f.write('window.IMSA_2027_EVENTS = ')

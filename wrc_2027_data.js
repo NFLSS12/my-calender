@@ -12,7 +12,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-01-21T00:00:00Z",
     "durationRule": "custom",
     "location": "Monte-Carlo (Monaco / France)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.1 Rallye Monte-Carlo / 路面: Mixed / 開催期間: 2027-01-21 〜 2027-01-24",
     "source": "WRC 2027公式"
   },
@@ -28,7 +28,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-01-22T00:00:00Z",
     "durationRule": "custom",
     "location": "Monte-Carlo (Monaco / France)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.1 Rallye Monte-Carlo / 路面: Mixed / 開催期間: 2027-01-21 〜 2027-01-24",
     "source": "WRC 2027公式"
   },
@@ -44,7 +44,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-01-23T00:00:00Z",
     "durationRule": "custom",
     "location": "Monte-Carlo (Monaco / France)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.1 Rallye Monte-Carlo / 路面: Mixed / 開催期間: 2027-01-21 〜 2027-01-24",
     "source": "WRC 2027公式"
   },
@@ -60,7 +60,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-01-24T00:00:00Z",
     "durationRule": "custom",
     "location": "Monte-Carlo (Monaco / France)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.1 Rallye Monte-Carlo / 路面: Mixed / 開催期間: 2027-01-21 〜 2027-01-24",
     "source": "WRC 2027公式"
   },
@@ -76,7 +76,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-02-18T00:00:00Z",
     "durationRule": "custom",
     "location": "Umeå (Sweden)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.2 Rally Sweden / 路面: Snow / 開催期間: 2027-02-18 〜 2027-02-21",
     "source": "WRC 2027公式"
   },
@@ -92,7 +92,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-02-19T00:00:00Z",
     "durationRule": "custom",
     "location": "Umeå (Sweden)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.2 Rally Sweden / 路面: Snow / 開催期間: 2027-02-18 〜 2027-02-21",
     "source": "WRC 2027公式"
   },
@@ -108,7 +108,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-02-20T00:00:00Z",
     "durationRule": "custom",
     "location": "Umeå (Sweden)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.2 Rally Sweden / 路面: Snow / 開催期間: 2027-02-18 〜 2027-02-21",
     "source": "WRC 2027公式"
   },
@@ -124,7 +124,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-02-21T00:00:00Z",
     "durationRule": "custom",
     "location": "Umeå (Sweden)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.2 Rally Sweden / 路面: Snow / 開催期間: 2027-02-18 〜 2027-02-21",
     "source": "WRC 2027公式"
   },
@@ -140,7 +140,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-03-18T00:00:00Z",
     "durationRule": "custom",
     "location": "Naivasha (Kenya)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.3 Safari Rally Kenya / 路面: Gravel / 開催期間: 2027-03-18 〜 2027-03-21",
     "source": "WRC 2027公式"
   },
@@ -156,7 +156,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-03-19T00:00:00Z",
     "durationRule": "custom",
     "location": "Naivasha (Kenya)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.3 Safari Rally Kenya / 路面: Gravel / 開催期間: 2027-03-18 〜 2027-03-21",
     "source": "WRC 2027公式"
   },
@@ -172,7 +172,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-03-20T00:00:00Z",
     "durationRule": "custom",
     "location": "Naivasha (Kenya)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.3 Safari Rally Kenya / 路面: Gravel / 開催期間: 2027-03-18 〜 2027-03-21",
     "source": "WRC 2027公式"
   },
@@ -188,7 +188,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-03-21T00:00:00Z",
     "durationRule": "custom",
     "location": "Naivasha (Kenya)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.3 Safari Rally Kenya / 路面: Gravel / 開催期間: 2027-03-18 〜 2027-03-21",
     "source": "WRC 2027公式"
   },
@@ -204,7 +204,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-04-08T00:00:00Z",
     "durationRule": "custom",
     "location": "Zagreb (Croatia)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.4 Croatia Rally / 路面: Tarmac / 開催期間: 2027-04-08 〜 2027-04-11",
     "source": "WRC 2027公式"
   },
@@ -220,7 +220,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-04-09T00:00:00Z",
     "durationRule": "custom",
     "location": "Zagreb (Croatia)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.4 Croatia Rally / 路面: Tarmac / 開催期間: 2027-04-08 〜 2027-04-11",
     "source": "WRC 2027公式"
   },
@@ -236,7 +236,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-04-10T00:00:00Z",
     "durationRule": "custom",
     "location": "Zagreb (Croatia)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.4 Croatia Rally / 路面: Tarmac / 開催期間: 2027-04-08 〜 2027-04-11",
     "source": "WRC 2027公式"
   },
@@ -252,7 +252,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-04-11T00:00:00Z",
     "durationRule": "custom",
     "location": "Zagreb (Croatia)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.4 Croatia Rally / 路面: Tarmac / 開催期間: 2027-04-08 〜 2027-04-11",
     "source": "WRC 2027公式"
   },
@@ -268,7 +268,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-05-06T00:00:00Z",
     "durationRule": "custom",
     "location": "Gran Canaria (Spain)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.5 Rally Islas Canarias / 路面: Tarmac / 開催期間: 2027-05-06 〜 2027-05-09",
     "source": "WRC 2027公式"
   },
@@ -284,7 +284,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-05-07T00:00:00Z",
     "durationRule": "custom",
     "location": "Gran Canaria (Spain)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.5 Rally Islas Canarias / 路面: Tarmac / 開催期間: 2027-05-06 〜 2027-05-09",
     "source": "WRC 2027公式"
   },
@@ -300,7 +300,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-05-08T00:00:00Z",
     "durationRule": "custom",
     "location": "Gran Canaria (Spain)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.5 Rally Islas Canarias / 路面: Tarmac / 開催期間: 2027-05-06 〜 2027-05-09",
     "source": "WRC 2027公式"
   },
@@ -316,7 +316,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-05-09T00:00:00Z",
     "durationRule": "custom",
     "location": "Gran Canaria (Spain)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.5 Rally Islas Canarias / 路面: Tarmac / 開催期間: 2027-05-06 〜 2027-05-09",
     "source": "WRC 2027公式"
   },
@@ -332,7 +332,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-06-03T00:00:00Z",
     "durationRule": "custom",
     "location": "愛知・岐阜 (日本)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.6 FORUM8 Rally Japan / 路面: Tarmac / 開催期間: 2027-06-03 〜 2027-06-06",
     "source": "WRC 2027公式"
   },
@@ -348,7 +348,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-06-04T00:00:00Z",
     "durationRule": "custom",
     "location": "愛知・岐阜 (日本)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.6 FORUM8 Rally Japan / 路面: Tarmac / 開催期間: 2027-06-03 〜 2027-06-06",
     "source": "WRC 2027公式"
   },
@@ -364,7 +364,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-06-05T00:00:00Z",
     "durationRule": "custom",
     "location": "愛知・岐阜 (日本)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.6 FORUM8 Rally Japan / 路面: Tarmac / 開催期間: 2027-06-03 〜 2027-06-06",
     "source": "WRC 2027公式"
   },
@@ -380,7 +380,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-06-06T00:00:00Z",
     "durationRule": "custom",
     "location": "愛知・岐阜 (日本)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.6 FORUM8 Rally Japan / 路面: Tarmac / 開催期間: 2027-06-03 〜 2027-06-06",
     "source": "WRC 2027公式"
   },
@@ -396,7 +396,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-06-24T00:00:00Z",
     "durationRule": "custom",
     "location": "Lamia (Greece)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.7 EKO Acropolis Rally Greece / 路面: Gravel / 開催期間: 2027-06-24 〜 2027-06-27",
     "source": "WRC 2027公式"
   },
@@ -412,7 +412,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-06-25T00:00:00Z",
     "durationRule": "custom",
     "location": "Lamia (Greece)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.7 EKO Acropolis Rally Greece / 路面: Gravel / 開催期間: 2027-06-24 〜 2027-06-27",
     "source": "WRC 2027公式"
   },
@@ -428,7 +428,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-06-26T00:00:00Z",
     "durationRule": "custom",
     "location": "Lamia (Greece)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.7 EKO Acropolis Rally Greece / 路面: Gravel / 開催期間: 2027-06-24 〜 2027-06-27",
     "source": "WRC 2027公式"
   },
@@ -444,7 +444,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-06-27T00:00:00Z",
     "durationRule": "custom",
     "location": "Lamia (Greece)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.7 EKO Acropolis Rally Greece / 路面: Gravel / 開催期間: 2027-06-24 〜 2027-06-27",
     "source": "WRC 2027公式"
   },
@@ -460,7 +460,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-07-08T00:00:00Z",
     "durationRule": "custom",
     "location": "Rome (Italy)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.8 Rally d'Italia (Roma Capitale) / 路面: Tarmac / 開催期間: 2027-07-08 〜 2027-07-11",
     "source": "WRC 2027公式"
   },
@@ -476,7 +476,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-07-09T00:00:00Z",
     "durationRule": "custom",
     "location": "Rome (Italy)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.8 Rally d'Italia (Roma Capitale) / 路面: Tarmac / 開催期間: 2027-07-08 〜 2027-07-11",
     "source": "WRC 2027公式"
   },
@@ -492,7 +492,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-07-10T00:00:00Z",
     "durationRule": "custom",
     "location": "Rome (Italy)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.8 Rally d'Italia (Roma Capitale) / 路面: Tarmac / 開催期間: 2027-07-08 〜 2027-07-11",
     "source": "WRC 2027公式"
   },
@@ -508,7 +508,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-07-11T00:00:00Z",
     "durationRule": "custom",
     "location": "Rome (Italy)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.8 Rally d'Italia (Roma Capitale) / 路面: Tarmac / 開催期間: 2027-07-08 〜 2027-07-11",
     "source": "WRC 2027公式"
   },
@@ -524,7 +524,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-07-22T00:00:00Z",
     "durationRule": "custom",
     "location": "Tartu (Estonia)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.9 Delfi Rally Estonia / 路面: Gravel / 開催期間: 2027-07-22 〜 2027-07-25",
     "source": "WRC 2027公式"
   },
@@ -540,7 +540,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-07-23T00:00:00Z",
     "durationRule": "custom",
     "location": "Tartu (Estonia)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.9 Delfi Rally Estonia / 路面: Gravel / 開催期間: 2027-07-22 〜 2027-07-25",
     "source": "WRC 2027公式"
   },
@@ -556,7 +556,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-07-24T00:00:00Z",
     "durationRule": "custom",
     "location": "Tartu (Estonia)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.9 Delfi Rally Estonia / 路面: Gravel / 開催期間: 2027-07-22 〜 2027-07-25",
     "source": "WRC 2027公式"
   },
@@ -572,7 +572,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-07-25T00:00:00Z",
     "durationRule": "custom",
     "location": "Tartu (Estonia)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.9 Delfi Rally Estonia / 路面: Gravel / 開催期間: 2027-07-22 〜 2027-07-25",
     "source": "WRC 2027公式"
   },
@@ -588,7 +588,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-07-29T00:00:00Z",
     "durationRule": "custom",
     "location": "Jyväskylä (Finland)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.10 Secto Rally Finland / 路面: Gravel / 開催期間: 2027-07-29 〜 2027-08-01",
     "source": "WRC 2027公式"
   },
@@ -604,7 +604,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-07-30T00:00:00Z",
     "durationRule": "custom",
     "location": "Jyväskylä (Finland)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.10 Secto Rally Finland / 路面: Gravel / 開催期間: 2027-07-29 〜 2027-08-01",
     "source": "WRC 2027公式"
   },
@@ -620,7 +620,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-07-31T00:00:00Z",
     "durationRule": "custom",
     "location": "Jyväskylä (Finland)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.10 Secto Rally Finland / 路面: Gravel / 開催期間: 2027-07-29 〜 2027-08-01",
     "source": "WRC 2027公式"
   },
@@ -636,7 +636,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-08-01T00:00:00Z",
     "durationRule": "custom",
     "location": "Jyväskylä (Finland)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.10 Secto Rally Finland / 路面: Gravel / 開催期間: 2027-07-29 〜 2027-08-01",
     "source": "WRC 2027公式"
   },
@@ -652,7 +652,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-08-26T00:00:00Z",
     "durationRule": "custom",
     "location": "United States",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.11 Hankook Rally US / 路面: Gravel / 開催期間: 2027-08-26 〜 2027-08-29",
     "source": "WRC 2027公式"
   },
@@ -668,7 +668,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-08-27T00:00:00Z",
     "durationRule": "custom",
     "location": "United States",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.11 Hankook Rally US / 路面: Gravel / 開催期間: 2027-08-26 〜 2027-08-29",
     "source": "WRC 2027公式"
   },
@@ -684,7 +684,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-08-28T00:00:00Z",
     "durationRule": "custom",
     "location": "United States",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.11 Hankook Rally US / 路面: Gravel / 開催期間: 2027-08-26 〜 2027-08-29",
     "source": "WRC 2027公式"
   },
@@ -700,7 +700,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-08-29T00:00:00Z",
     "durationRule": "custom",
     "location": "United States",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.11 Hankook Rally US / 路面: Gravel / 開催期間: 2027-08-26 〜 2027-08-29",
     "source": "WRC 2027公式"
   },
@@ -716,7 +716,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-09-30T00:00:00Z",
     "durationRule": "custom",
     "location": "Scotland (UK)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.12 Rally Scotland / 路面: Gravel / 開催期間: 2027-09-30 〜 2027-10-03",
     "source": "WRC 2027公式"
   },
@@ -732,7 +732,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-10-01T00:00:00Z",
     "durationRule": "custom",
     "location": "Scotland (UK)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.12 Rally Scotland / 路面: Gravel / 開催期間: 2027-09-30 〜 2027-10-03",
     "source": "WRC 2027公式"
   },
@@ -748,7 +748,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-10-02T00:00:00Z",
     "durationRule": "custom",
     "location": "Scotland (UK)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.12 Rally Scotland / 路面: Gravel / 開催期間: 2027-09-30 〜 2027-10-03",
     "source": "WRC 2027公式"
   },
@@ -764,7 +764,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-10-03T00:00:00Z",
     "durationRule": "custom",
     "location": "Scotland (UK)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.12 Rally Scotland / 路面: Gravel / 開催期間: 2027-09-30 〜 2027-10-03",
     "source": "WRC 2027公式"
   },
@@ -780,7 +780,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-10-21T00:00:00Z",
     "durationRule": "custom",
     "location": "Encarnación (Paraguay)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.13 Rally del Paraguay / 路面: Gravel / 開催期間: 2027-10-21 〜 2027-10-24",
     "source": "WRC 2027公式"
   },
@@ -796,7 +796,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-10-22T00:00:00Z",
     "durationRule": "custom",
     "location": "Encarnación (Paraguay)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.13 Rally del Paraguay / 路面: Gravel / 開催期間: 2027-10-21 〜 2027-10-24",
     "source": "WRC 2027公式"
   },
@@ -812,7 +812,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-10-23T00:00:00Z",
     "durationRule": "custom",
     "location": "Encarnación (Paraguay)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.13 Rally del Paraguay / 路面: Gravel / 開催期間: 2027-10-21 〜 2027-10-24",
     "source": "WRC 2027公式"
   },
@@ -828,7 +828,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-10-24T00:00:00Z",
     "durationRule": "custom",
     "location": "Encarnación (Paraguay)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.13 Rally del Paraguay / 路面: Gravel / 開催期間: 2027-10-21 〜 2027-10-24",
     "source": "WRC 2027公式"
   },
@@ -844,7 +844,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-11-04T00:00:00Z",
     "durationRule": "custom",
     "location": "Concepción (Chile)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.14 Rally Chile Biobío / 路面: Gravel / 開催期間: 2027-11-04 〜 2027-11-07",
     "source": "WRC 2027公式"
   },
@@ -860,7 +860,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-11-05T00:00:00Z",
     "durationRule": "custom",
     "location": "Concepción (Chile)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.14 Rally Chile Biobío / 路面: Gravel / 開催期間: 2027-11-04 〜 2027-11-07",
     "source": "WRC 2027公式"
   },
@@ -876,7 +876,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-11-06T00:00:00Z",
     "durationRule": "custom",
     "location": "Concepción (Chile)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.14 Rally Chile Biobío / 路面: Gravel / 開催期間: 2027-11-04 〜 2027-11-07",
     "source": "WRC 2027公式"
   },
@@ -892,7 +892,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-11-07T00:00:00Z",
     "durationRule": "custom",
     "location": "Concepción (Chile)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.14 Rally Chile Biobío / 路面: Gravel / 開催期間: 2027-11-04 〜 2027-11-07",
     "source": "WRC 2027公式"
   },
@@ -908,7 +908,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-11-24T00:00:00Z",
     "durationRule": "custom",
     "location": "Jeddah (Saudi Arabia)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.15 Rally Saudi Arabia / 路面: Gravel / 開催期間: 2027-11-24 〜 2027-11-27",
     "source": "WRC 2027公式"
   },
@@ -924,7 +924,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-11-25T00:00:00Z",
     "durationRule": "custom",
     "location": "Jeddah (Saudi Arabia)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.15 Rally Saudi Arabia / 路面: Gravel / 開催期間: 2027-11-24 〜 2027-11-27",
     "source": "WRC 2027公式"
   },
@@ -940,7 +940,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-11-26T00:00:00Z",
     "durationRule": "custom",
     "location": "Jeddah (Saudi Arabia)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.15 Rally Saudi Arabia / 路面: Gravel / 開催期間: 2027-11-24 〜 2027-11-27",
     "source": "WRC 2027公式"
   },
@@ -956,7 +956,7 @@ window.WRC_2027_EVENTS = [
     "autoStartUtc": "2027-11-27T00:00:00Z",
     "durationRule": "custom",
     "location": "Jeddah (Saudi Arabia)",
-    "url": "https://www.wrc.com/en/calendar?rb3TabId=upcoming",
+    "url": "https://www.motorsport.com/wrc/schedule/2027/",
     "memo": "WRC 2027 Rd.15 Rally Saudi Arabia / 路面: Gravel / 開催期間: 2027-11-24 〜 2027-11-27",
     "source": "WRC 2027公式"
   }

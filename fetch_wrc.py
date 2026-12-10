@@ -1,7 +1,30 @@
+import os
+import re
 import json
+import urllib.request
 from datetime import datetime, timedelta
 
-WRC_URL = 'https://www.wrc.com/en/calendar?rb3TabId=upcoming'
+WRC_URL = 'https://www.motorsport.com/wrc/schedule/2027/'
+UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'}
+
+
+def fetch_motorsport_wrc_events():
+    try:
+        req = urllib.request.Request(WRC_URL, headers=UA)
+        html = urllib.request.urlopen(req, timeout=15).read().decode('utf-8', 'ignore')
+        found = []
+        for m in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', html, re.S):
+            if 'SportsEvent' not in m:
+                continue
+            data = json.loads(m)
+            graph = data.get('@graph', data if isinstance(data, list) else [data])
+            for item in graph:
+                if isinstance(item, dict) and item.get('@type') == 'SportsEvent':
+                    found.append(item)
+        return found
+    except Exception as e:
+        print(f'Warning: failed to fetch Motorsport.com WRC: {e}')
+        return []
 
 # 2027 FIA World Rally Championship (15 rounds)
 # (round_num, name, start_date, end_date, location, surface)
@@ -53,7 +76,9 @@ def main():
                 'source': 'WRC 2027公式',
             })
 
-    out_path = r'c:\antigravity create\my-calendar-pwa\wrc_2027_data.js'
+    live_events = fetch_motorsport_wrc_events()
+    print(f'Fetched {len(live_events)} SportsEvent entries from Motorsport.com WRC')
+    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wrc_2027_data.js')
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write('// Auto-generated WRC 2027 (15 rounds) all-day schedule\n')
         f.write('window.WRC_2027_EVENTS = ')

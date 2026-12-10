@@ -75,7 +75,23 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        return { ...defaultState(), ...parsed };
+        const merged = { ...defaultState(), ...parsed };
+        const defs = window.DEFAULT_SYNC_SETTINGS || {};
+        const curSync = { ...(merged.syncSettings || {}) };
+        for (const [k, defS] of Object.entries(defs)) {
+          if (!curSync[k]) {
+            curSync[k] = JSON.parse(JSON.stringify(defS));
+          } else {
+            if (!curSync[k].sourceUrl && defS.sourceUrl) {
+              curSync[k].enabled = defS.enabled;
+              curSync[k].frequency = defS.frequency;
+            }
+            curSync[k].sourceUrl = defS.sourceUrl;
+            curSync[k].sourceName = defS.sourceName;
+          }
+        }
+        merged.syncSettings = curSync;
+        return merged;
       }
     } catch (e) {}
     return defaultState();
@@ -775,36 +791,48 @@
     const todayStr = getTodayDateStr();
     const eventDates = new Set(events.map((e) => e.startParts.dateStr));
 
-    // 選択日を含む7日間ストリップ（選択日を中央付近に）
+    // 選択日を含む7日間ストリップ（前週・今週・翌週の3ペインで横スワイプ対応）
     const [sy, sm, sd] = state.selectedDateStr.split('-').map(Number);
-    const selDow = new Date(Date.UTC(sy, sm - 1, sd)).getUTCDay();
-    const stripDays = [];
-    for (let i = 0; i < 7; i++) {
-      stripDays.push(addDays(state.selectedDateStr, i - selDow));
-    }
+    const buildWeekStripPane = (anchorDs) => {
+      const [ay, am, ad] = anchorDs.split('-').map(Number);
+      const dow = new Date(Date.UTC(ay, am - 1, ad)).getUTCDay();
+      let html = '<div class="day-strip">';
+      for (let i = 0; i < 7; i++) {
+        const ds = addDays(anchorDs, i - dow);
+        const dayNum = parseInt(ds.split('-')[2], 10);
+        const cls = [
+          'day-strip-cell',
+          ds === state.selectedDateStr ? 'selected' : '',
+          ds === todayStr ? 'today' : '',
+          eventDates.has(ds) ? 'has-events' : ''
+        ].join(' ');
+        html += `
+          <div class="${cls}" data-pick-date="${ds}">
+            <span class="day-strip-dow">${getWeekdayJp(ds)}</span>
+            <span class="day-strip-num">${dayNum}</span>
+            <span class="day-strip-dot"></span>
+          </div>
+        `;
+      }
+      html += '</div>';
+      return html;
+    };
+
+    const prevWeekDateStr = addDays(state.selectedDateStr, -7);
+    const nextWeekDateStr = addDays(state.selectedDateStr, 7);
+    const stripHtml = `
+      <div class="day-strip-viewport" id="day-strip-viewport">
+        <div class="day-strip-track" id="day-strip-track">
+          ${buildWeekStripPane(prevWeekDateStr)}
+          ${buildWeekStripPane(state.selectedDateStr)}
+          ${buildWeekStripPane(nextWeekDateStr)}
+        </div>
+      </div>
+    `;
 
     const dayEvents = events.filter((e) => e.startParts.dateStr === state.selectedDateStr);
     const allDayEvents = dayEvents.filter((e) => e.isAllDay);
     const timedEvents = dayEvents.filter((e) => !e.isAllDay);
-
-    let stripHtml = '<div class="day-strip">';
-    for (const ds of stripDays) {
-      const dayNum = parseInt(ds.split('-')[2], 10);
-      const cls = [
-        'day-strip-cell',
-        ds === state.selectedDateStr ? 'selected' : '',
-        ds === todayStr ? 'today' : '',
-        eventDates.has(ds) ? 'has-events' : ''
-      ].join(' ');
-      stripHtml += `
-        <div class="${cls}" data-pick-date="${ds}">
-          <span class="day-strip-dow">${getWeekdayJp(ds)}</span>
-          <span class="day-strip-num">${dayNum}</span>
-          <span class="day-strip-dot"></span>
-        </div>
-      `;
-    }
-    stripHtml += '</div>';
 
     const bannerHtml = `
       <div class="day-subbanner">
@@ -896,9 +924,11 @@
       </div>
     `;
 
+    let stripSwiping = false;
     // イベントクリック
     mainEl.querySelectorAll('[data-pick-date]').forEach((el) => {
       el.addEventListener('click', () => {
+        if (stripSwiping) return;
         state.selectedDateStr = el.dataset.pickDate;
         const [yy, mm] = state.selectedDateStr.split('-').map(Number);
         state.monthCursor = { year: yy, month: mm - 1 };
@@ -906,6 +936,103 @@
         render();
       });
     });
+
+    // 週間ストリップの左右スワイプ（前週・翌週へ移動）
+    const stripVp = document.getElementById('day-strip-viewport');
+    const stripTrack = document.getElementById('day-strip-track');
+    if (stripVp && stripTrack) {
+      let wsx = 0;
+      let wsy = 0;
+      let wDx = 0;
+      let wAxis = null;
+      let wDragging = false;
+      let wAnimating = false;
+
+      const onStripMove = (cx, cy, preventFn) => {
+        if (wAnimating) return;
+        const dx = cx - wsx;
+        const dy = cy - wsy;
+        if (!wAxis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+          wAxis = Math.abs(dx) >= Math.abs(dy) ? 'h' : 'v';
+        }
+        if (wAxis === 'h') {
+          if (preventFn) preventFn();
+          wDx = dx;
+          stripTrack.style.transition = 'none';
+          stripTrack.style.transform = `translateX(calc(-33.333333% + ${dx}px))`;
+        }
+      };
+
+      const onStripEnd = () => {
+        if (wAxis !== 'h' || wAnimating) {
+          wAxis = null;
+          return;
+        }
+        stripSwiping = true;
+        setTimeout(() => { stripSwiping = false; }, 120);
+        const vw = stripVp.clientWidth || 360;
+        const threshold = Math.min(60, vw * 0.16);
+        stripTrack.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+        if (wDx < -threshold) {
+          wAnimating = true;
+          stripTrack.style.transform = 'translateX(-66.666667%)';
+          setTimeout(() => {
+            state.selectedDateStr = nextWeekDateStr;
+            const [yy, mm] = nextWeekDateStr.split('-').map(Number);
+            state.monthCursor = { year: yy, month: mm - 1 };
+            saveState();
+            render();
+          }, 215);
+        } else if (wDx > threshold) {
+          wAnimating = true;
+          stripTrack.style.transform = 'translateX(0%)';
+          setTimeout(() => {
+            state.selectedDateStr = prevWeekDateStr;
+            const [yy, mm] = prevWeekDateStr.split('-').map(Number);
+            state.monthCursor = { year: yy, month: mm - 1 };
+            saveState();
+            render();
+          }, 215);
+        } else {
+          stripTrack.style.transform = 'translateX(-33.333333%)';
+        }
+        wAxis = null;
+        wDx = 0;
+      };
+
+      stripVp.addEventListener('touchstart', (e) => {
+        if (wAnimating) return;
+        wsx = e.touches[0].clientX;
+        wsy = e.touches[0].clientY;
+        wDx = 0;
+        wAxis = null;
+      }, { passive: true });
+      stripVp.addEventListener('touchmove', (e) => {
+        onStripMove(e.touches[0].clientX, e.touches[0].clientY, () => {
+          if (e.cancelable) e.preventDefault();
+        });
+      }, { passive: false });
+      stripVp.addEventListener('touchend', onStripEnd);
+      stripVp.addEventListener('touchcancel', onStripEnd);
+
+      stripVp.addEventListener('mousedown', (e) => {
+        if (wAnimating) return;
+        wDragging = true;
+        wsx = e.clientX;
+        wsy = e.clientY;
+        wDx = 0;
+        wAxis = null;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!wDragging) return;
+        onStripMove(e.clientX, e.clientY);
+      });
+      window.addEventListener('mouseup', () => {
+        if (!wDragging) return;
+        wDragging = false;
+        onStripEnd();
+      });
+    }
 
     document.getElementById('jump-today-btn')?.addEventListener('click', () => {
       state.selectedDateStr = getTodayDateStr();
@@ -3164,6 +3291,10 @@
         <span>iPhoneカレンダー初回取り込み</span>
         <button class="mini-btn primary" id="open-ics-import-btn">📅 取込画面へ</button>
       </div>
+      <div class="settings-row">
+        <span>二重に取り込んだ予定を整理</span>
+        <button class="mini-btn" id="dedupe-personal-btn">🧹 重複を削除</button>
+      </div>
     `;
 
     // 2. メイン表示・フィルター設定（全カテゴリー階層型：親OFFで子も一時OFF、親ONで元に戻る）
@@ -3507,6 +3638,34 @@
       openIcsImportModal();
     };
 
+    document.getElementById('dedupe-personal-btn').onclick = () => {
+      const seenPersonalKeys = new Set();
+      const keptReversed = [];
+      let removedCount = 0;
+      for (let i = state.events.length - 1; i >= 0; i--) {
+        const ev = state.events[i];
+        if (ev.category !== 'personal') {
+          keptReversed.push(ev);
+          continue;
+        }
+        const key = `${(ev.title || '').trim()}__${ev.autoStartUtc || ''}__${ev.allDayDate || ''}__${ev.isAllDay ? '1' : '0'}`;
+        if (seenPersonalKeys.has(key)) {
+          removedCount++;
+          continue;
+        }
+        seenPersonalKeys.add(key);
+        keptReversed.push(ev);
+      }
+      if (removedCount === 0) {
+        showToast('重複している予定はありませんでした');
+        return;
+      }
+      state.events = keptReversed.reverse();
+      saveState();
+      render();
+      showToast(`${removedCount}件の重複した予定を削除しました`);
+    };
+
     document.getElementById('overlap-style-select').onchange = (e) => {
       state.overlapStyle = e.target.value;
       saveState();
@@ -3766,7 +3925,7 @@
           const existing = state.events.find(
             (e) =>
               e.id === it.id ||
-              (e.source === 'iCloud取込' && e.title === it.title && e.autoStartUtc === it.startUtc)
+              (e.category === 'personal' && e.title === it.title && e.autoStartUtc === it.startUtc)
           );
           if (existing) {
             existing.series = seriesName;

@@ -216,12 +216,27 @@ html, body {
   background: var(--bg-primary);
 }
 
+.day-strip-viewport {
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-primary);
+  border-bottom: 0.5px solid var(--border-hairline);
+  touch-action: pan-y;
+}
+
+.day-strip-track {
+  display: flex;
+  width: 300%;
+  transform: translateX(-33.333333%);
+}
+
 .day-strip {
+  width: 33.333333%;
+  flex-shrink: 0;
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   padding: 8px 8px 6px;
   background: var(--bg-primary);
-  border-bottom: 0.5px solid var(--border-hairline);
 }
 
 .day-strip-cell {

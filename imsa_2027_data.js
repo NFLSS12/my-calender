@@ -12,7 +12,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-01-22T05:00:00Z",
     "durationRule": "imsa_fp",
     "location": "Daytona International Speedway (Daytona Beach, FL)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Roar Before the Rolex 24 (公式テスト) / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -28,7 +28,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-01-23T05:00:00Z",
     "durationRule": "imsa_fp",
     "location": "Daytona International Speedway (Daytona Beach, FL)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Roar Before the Rolex 24 (公式テスト) / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -44,7 +44,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-01-24T05:00:00Z",
     "durationRule": "imsa_fp",
     "location": "Daytona International Speedway (Daytona Beach, FL)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Roar Before the Rolex 24 (公式テスト) / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -60,7 +60,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-01-28T05:00:00Z",
     "durationRule": "imsa_fp",
     "location": "Daytona International Speedway (Daytona Beach, FL)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.1 Rolex 24 At Daytona / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -76,7 +76,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-01-29T05:00:00Z",
     "durationRule": "imsa_fp",
     "location": "Daytona International Speedway (Daytona Beach, FL)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.1 Rolex 24 At Daytona / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -91,7 +91,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-01-30T18:30:00Z",
     "durationRule": "imsa_24h",
     "location": "Daytona International Speedway (Daytona Beach, FL)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.1 Rolex 24 At Daytona / 放送局: NBC, Peacock, IMSA YouTube",
     "source": "IMSA 2027公式"
   },
@@ -107,7 +107,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-03-18T05:00:00Z",
     "durationRule": "imsa_fp",
     "location": "Sebring International Raceway (Sebring, FL)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.2 12 Hours of Sebring / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -123,7 +123,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-03-19T05:00:00Z",
     "durationRule": "imsa_quali",
     "location": "Sebring International Raceway (Sebring, FL)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.2 12 Hours of Sebring / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -139,7 +139,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-03-20T05:00:00Z",
     "durationRule": "imsa_12h",
     "location": "Sebring International Raceway (Sebring, FL)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.2 12 Hours of Sebring / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -155,7 +155,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-04-16T05:00:00Z",
     "durationRule": "imsa_quali",
     "location": "Long Beach Street Circuit (Long Beach, CA)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.3 Long Beach / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -171,7 +171,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-04-17T05:00:00Z",
     "durationRule": "imsa_sprint",
     "location": "Long Beach Street Circuit (Long Beach, CA)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.3 Long Beach / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -187,7 +187,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-04-30T05:00:00Z",
     "durationRule": "imsa_fp",
     "location": "WeatherTech Raceway Laguna Seca (Monterey, CA)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.4 Laguna Seca / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -203,7 +203,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-05-01T05:00:00Z",
     "durationRule": "imsa_quali",
     "location": "WeatherTech Raceway Laguna Seca (Monterey, CA)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.4 Laguna Seca / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -219,7 +219,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-05-02T05:00:00Z",
     "durationRule": "imsa_sprint",
     "location": "WeatherTech Raceway Laguna Seca (Monterey, CA)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.4 Laguna Seca / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -235,7 +235,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-06-04T05:00:00Z",
     "durationRule": "imsa_quali",
     "location": "Detroit Street Circuit (Detroit, MI)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.5 Detroit / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -251,7 +251,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-06-05T05:00:00Z",
     "durationRule": "imsa_sprint",
     "location": "Detroit Street Circuit (Detroit, MI)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.5 Detroit / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -267,7 +267,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-06-11T05:00:00Z",
     "durationRule": "imsa_fp",
     "location": "Mid-Ohio Sports Car Course (Lexington, OH)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.6 Mid-Ohio / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -283,7 +283,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-06-12T05:00:00Z",
     "durationRule": "imsa_quali",
     "location": "Mid-Ohio Sports Car Course (Lexington, OH)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.6 Mid-Ohio / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -299,7 +299,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-06-13T05:00:00Z",
     "durationRule": "imsa_sprint",
     "location": "Mid-Ohio Sports Car Course (Lexington, OH)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.6 Mid-Ohio / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -315,7 +315,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-06-25T05:00:00Z",
     "durationRule": "imsa_fp",
     "location": "Watkins Glen International (Watkins Glen, NY)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.7 Six Hours of The Glen / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -331,7 +331,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-06-26T05:00:00Z",
     "durationRule": "imsa_quali",
     "location": "Watkins Glen International (Watkins Glen, NY)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.7 Six Hours of The Glen / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -347,7 +347,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-06-27T05:00:00Z",
     "durationRule": "imsa_6h",
     "location": "Watkins Glen International (Watkins Glen, NY)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.7 Six Hours of The Glen / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -363,7 +363,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-07-09T05:00:00Z",
     "durationRule": "imsa_fp",
     "location": "Canadian Tire Motorsport Park (Bowmanville, ON)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.8 Canadian Tire Motorsport Park / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -379,7 +379,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-07-10T05:00:00Z",
     "durationRule": "imsa_quali",
     "location": "Canadian Tire Motorsport Park (Bowmanville, ON)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.8 Canadian Tire Motorsport Park / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -395,7 +395,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-07-11T05:00:00Z",
     "durationRule": "imsa_sprint",
     "location": "Canadian Tire Motorsport Park (Bowmanville, ON)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.8 Canadian Tire Motorsport Park / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -411,7 +411,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-07-30T05:00:00Z",
     "durationRule": "imsa_fp",
     "location": "Road America (Elkhart Lake, WI)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.9 Road America / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -427,7 +427,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-07-31T05:00:00Z",
     "durationRule": "imsa_quali",
     "location": "Road America (Elkhart Lake, WI)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.9 Road America / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -443,7 +443,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-08-01T05:00:00Z",
     "durationRule": "imsa_sprint",
     "location": "Road America (Elkhart Lake, WI)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.9 Road America / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -459,7 +459,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-08-20T05:00:00Z",
     "durationRule": "imsa_fp",
     "location": "Virginia International Raceway (Alton, VA)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.10 VIR / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -475,7 +475,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-08-21T05:00:00Z",
     "durationRule": "imsa_quali",
     "location": "Virginia International Raceway (Alton, VA)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.10 VIR / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -491,7 +491,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-08-22T05:00:00Z",
     "durationRule": "imsa_sprint",
     "location": "Virginia International Raceway (Alton, VA)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.10 VIR / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -507,7 +507,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-09-17T05:00:00Z",
     "durationRule": "imsa_fp",
     "location": "Indianapolis Motor Speedway (Indianapolis, IN)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.11 Indianapolis / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -523,7 +523,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-09-18T05:00:00Z",
     "durationRule": "imsa_quali",
     "location": "Indianapolis Motor Speedway (Indianapolis, IN)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.11 Indianapolis / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -539,7 +539,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-09-19T05:00:00Z",
     "durationRule": "imsa_6h",
     "location": "Indianapolis Motor Speedway (Indianapolis, IN)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.11 Indianapolis / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -555,7 +555,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-09-23T05:00:00Z",
     "durationRule": "imsa_fp",
     "location": "Lime Rock Park (Lakeville, CT)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.12 Lime Rock Park / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -571,7 +571,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-09-24T05:00:00Z",
     "durationRule": "imsa_quali",
     "location": "Lime Rock Park (Lakeville, CT)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.12 Lime Rock Park / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -587,7 +587,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-09-25T05:00:00Z",
     "durationRule": "imsa_sprint",
     "location": "Lime Rock Park (Lakeville, CT)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.12 Lime Rock Park / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -603,7 +603,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-10-07T05:00:00Z",
     "durationRule": "imsa_fp",
     "location": "Michelin Raceway Road Atlanta (Braselton, GA)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.13 Motul Petit Le Mans / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -619,7 +619,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-10-08T05:00:00Z",
     "durationRule": "imsa_quali",
     "location": "Michelin Raceway Road Atlanta (Braselton, GA)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.13 Motul Petit Le Mans / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   },
@@ -635,7 +635,7 @@ window.IMSA_2027_EVENTS = [
     "autoStartUtc": "2027-10-09T05:00:00Z",
     "durationRule": "imsa_10h",
     "location": "Michelin Raceway Road Atlanta (Braselton, GA)",
-    "url": "https://www.imsa.com/weathertech/weathertech-2027-schedule/",
+    "url": "https://www.motorsport.com/imsa/schedule/2027/",
     "memo": "IMSA 2027 Rd.13 Motul Petit Le Mans / 開始時刻発表前（終日仮登録）",
     "source": "IMSA 2027公式予定"
   }
