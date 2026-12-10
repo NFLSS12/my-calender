@@ -64,6 +64,7 @@
     ),
     durationRules: JSON.parse(JSON.stringify(window.DEFAULT_DURATION_RULES)),
     syncSettings: JSON.parse(JSON.stringify(window.DEFAULT_SYNC_SETTINGS)),
+    deletedOfficialIds: [],
     events: JSON.parse(JSON.stringify(window.INITIAL_EVENTS))
     };
   };
@@ -91,6 +92,52 @@
           }
         }
         merged.syncSettings = curSync;
+
+        // GitHub上の最新公式イベント(INITIAL_EVENTS)と、端末内の個人予定・手動編集をスマートマージ
+        if (Array.isArray(parsed.events)) {
+          const deletedSet = new Set(merged.deletedOfficialIds || []);
+          const savedById = new Map();
+          for (const se of parsed.events) {
+            if (se && se.id) savedById.set(se.id, se);
+          }
+          const officialIds = new Set();
+          const mergedEvents = [];
+          for (const initEv of window.INITIAL_EVENTS || []) {
+            officialIds.add(initEv.id);
+            if (deletedSet.has(initEv.id)) continue;
+            const saved = savedById.get(initEv.id);
+            if (!saved) {
+              mergedEvents.push(JSON.parse(JSON.stringify(initEv)));
+              continue;
+            }
+            const next = JSON.parse(JSON.stringify(initEv));
+            if (saved.customStartUtc) next.customStartUtc = saved.customStartUtc;
+            if (saved.customDurationMinutes != null) next.customDurationMinutes = saved.customDurationMinutes;
+            if (saved.offsetMinutes) next.offsetMinutes = saved.offsetMinutes;
+            if (saved.excludedDates) next.excludedDates = saved.excludedDates;
+            if (saved.pendingOfficialStartUtc && saved.pendingOfficialStartUtc !== initEv.autoStartUtc) {
+              next.pendingOfficialStartUtc = saved.pendingOfficialStartUtc;
+            }
+            const officialChanged = saved.autoStartUtc && initEv.autoStartUtc && saved.autoStartUtc !== initEv.autoStartUtc;
+            if (officialChanged) {
+              if (saved.customStartUtc || saved.offsetMinutes) {
+                next.pendingOfficialStartUtc = initEv.autoStartUtc;
+              } else {
+                next.autoUpdatedFromUtc = saved.autoStartUtc;
+              }
+            } else if (saved.autoUpdatedFromUtc) {
+              next.autoUpdatedFromUtc = saved.autoUpdatedFromUtc;
+            }
+            mergedEvents.push(next);
+          }
+          for (const se of parsed.events) {
+            if (se && !officialIds.has(se.id)) {
+              mergedEvents.push(se);
+            }
+          }
+          merged.events = mergedEvents;
+        }
+
         return merged;
       }
     } catch (e) {}
@@ -2652,6 +2699,10 @@
     });
 
     document.getElementById('del-all-occ-btn').onclick = () => {
+      if ((window.INITIAL_EVENTS || []).some((e) => e.id === raw.id)) {
+        if (!state.deletedOfficialIds) state.deletedOfficialIds = [];
+        if (!state.deletedOfficialIds.includes(raw.id)) state.deletedOfficialIds.push(raw.id);
+      }
       state.events = state.events.filter((e) => e.id !== raw.id);
       saveState();
       closeModalBackdrop(eventModalBackdrop);
@@ -3295,6 +3346,14 @@
         <span>二重に取り込んだ予定を整理</span>
         <button class="mini-btn" id="dedupe-personal-btn">🧹 重複を削除</button>
       </div>
+      <div class="settings-row">
+        <span>予定・設定のバックアップ</span>
+        <div style="display:flex;gap:6px;">
+          <button class="mini-btn" id="export-backup-btn">💾 書き出す</button>
+          <button class="mini-btn" id="import-backup-btn">📂 復元</button>
+          <input type="file" id="import-backup-file" accept=".json,application/json" class="hidden" />
+        </div>
+      </div>
     `;
 
     // 2. メイン表示・フィルター設定（全カテゴリー階層型：親OFFで子も一時OFF、親ONで元に戻る）
@@ -3664,6 +3723,99 @@
       saveState();
       render();
       showToast(`${removedCount}件の重複した予定を削除しました`);
+    };
+
+    document.getElementById('export-backup-btn').onclick = () => {
+      const officialIds = new Set((window.INITIAL_EVENTS || []).map((e) => e.id));
+      const customEvents = state.events.filter((e) => e.category === 'personal' || !officialIds.has(e.id));
+      const officialPatches = state.events
+        .filter(
+          (e) =>
+            officialIds.has(e.id) &&
+            (e.customStartUtc || e.customDurationMinutes != null || e.offsetMinutes || (e.excludedDates && e.excludedDates.length))
+        )
+        .map((e) => ({
+          id: e.id,
+          customStartUtc: e.customStartUtc,
+          customDurationMinutes: e.customDurationMinutes,
+          offsetMinutes: e.offsetMinutes,
+          excludedDates: e.excludedDates
+        }));
+      const settingKeys = [
+        'timezoneMode', 'overlapStyle', 'groupDenseFootball', 'ncaaMainFilter',
+        'cyclingMinClassMen', 'cyclingMinClassWomen', 'motogpMainClasses',
+        'motorsportMainFilters', 'mainVisibleCategories', 'mainVisibleSeries',
+        'favoriteKeywords', 'customGroups', 'categoryColors', 'seriesColors',
+        'durationRules', 'deletedOfficialIds'
+      ];
+      const settingsObj = {};
+      for (const k of settingKeys) settingsObj[k] = state[k];
+      const payload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        settings: settingsObj,
+        customEvents,
+        officialPatches
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mycal-backup-${getTodayDateStr()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`バックアップを書き出しました (${customEvents.length}件)`);
+    };
+
+    document.getElementById('import-backup-btn').onclick = () => {
+      document.getElementById('import-backup-file').click();
+    };
+
+    document.getElementById('import-backup-file').onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (!data || !Array.isArray(data.customEvents)) {
+          showToast('バックアップファイルの形式が正しくありません');
+          return;
+        }
+        if (data.settings && typeof data.settings === 'object') {
+          Object.assign(state, data.settings);
+        }
+        const officialIds = new Set((window.INITIAL_EVENTS || []).map((ev) => ev.id));
+        const deletedSet = new Set(state.deletedOfficialIds || []);
+        const patchMap = new Map((data.officialPatches || []).map((p) => [p.id, p]));
+        const restored = [];
+        for (const initEv of window.INITIAL_EVENTS || []) {
+          if (deletedSet.has(initEv.id)) continue;
+          const ev = JSON.parse(JSON.stringify(initEv));
+          const p = patchMap.get(ev.id);
+          if (p) {
+            if (p.customStartUtc) ev.customStartUtc = p.customStartUtc;
+            if (p.customDurationMinutes != null) ev.customDurationMinutes = p.customDurationMinutes;
+            if (p.offsetMinutes) ev.offsetMinutes = p.offsetMinutes;
+            if (p.excludedDates) ev.excludedDates = p.excludedDates;
+          }
+          restored.push(ev);
+        }
+        const addedIds = new Set();
+        for (const ce of data.customEvents) {
+          if (!ce || !ce.id || officialIds.has(ce.id) || addedIds.has(ce.id)) continue;
+          addedIds.add(ce.id);
+          restored.push(ce);
+        }
+        state.events = restored;
+        saveState();
+        renderSettingsBody();
+        render();
+        showToast(`バックアップから復元しました (${data.customEvents.length}件)`);
+      } catch (err) {
+        showToast('バックアップの読み込みに失敗しました');
+      }
+      e.target.value = '';
     };
 
     document.getElementById('overlap-style-select').onchange = (e) => {
