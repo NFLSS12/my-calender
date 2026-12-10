@@ -192,6 +192,8 @@
     const durationMin =
       ev.customDurationMinutes != null
         ? ev.customDurationMinutes
+        : ev.durationRule === 'custom' && ev.durationMinutes != null
+        ? ev.durationMinutes
         : ev.durationRule && state.durationRules[ev.durationRule]
         ? state.durationRules[ev.durationRule].minutes
         : ev.durationMinutes || 90;
@@ -3760,11 +3762,26 @@
       document.getElementById('confirm-ics-import').onclick = () => {
         const overrideName = (document.getElementById('ics-series-override')?.value || '').trim();
         for (const it of filtered) {
-          if (state.events.some((e) => e.id === it.id)) continue;
+          const seriesName = overrideName || it.icsCategory;
+          const existing = state.events.find(
+            (e) =>
+              e.id === it.id ||
+              (e.source === 'iCloud取込' && e.title === it.title && e.autoStartUtc === it.startUtc)
+          );
+          if (existing) {
+            existing.series = seriesName;
+            existing.durationRule = 'custom';
+            existing.durationMinutes = it.durationMinutes || 60;
+            existing.isAllDay = Boolean(it.isAllDay);
+            existing.location = it.location || existing.location || '';
+            existing.repeat = it.repeat || 'none';
+            existing.repeatUntil = it.repeatUntil || '';
+            continue;
+          }
           state.events.push({
             id: it.id,
             category: 'personal',
-            series: overrideName || it.icsCategory,
+            series: seriesName,
             eventGroup: '自分の予定',
             title: it.title,
             autoStartUtc: it.startUtc,
@@ -3898,6 +3915,7 @@
       const summaryLine = findLine('SUMMARY:');
       const dtstartLine = lines.find((l) => /^DTSTART([:;])/i.test(l));
       const dtendLine = lines.find((l) => /^DTEND([:;])/i.test(l));
+      const durLine = findLine('DURATION:');
       const locLine = findLine('LOCATION:');
       const catLine = findLine('CATEGORIES:');
       const rruleLine = findLine('RRULE:');
@@ -3910,6 +3928,15 @@
       if (endParsed) {
         const diffMin = Math.round((new Date(endParsed.utcIso).getTime() - new Date(startParsed.utcIso).getTime()) / 60000);
         if (diffMin > 0) durationMinutes = diffMin;
+      } else if (durLine) {
+        const dm = durLine.match(/P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?)?/i);
+        if (dm) {
+          const days = parseInt(dm[1] || '0', 10);
+          const hrs = parseInt(dm[2] || '0', 10);
+          const mins = parseInt(dm[3] || '0', 10);
+          const total = days * 1440 + hrs * 60 + mins;
+          if (total > 0) durationMinutes = total;
+        }
       }
 
       const title = summaryLine ? decodeIcsText(summaryLine.slice('SUMMARY:'.length)) : '予定';
