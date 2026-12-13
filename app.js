@@ -167,15 +167,16 @@
     cachedEffectiveEvents = null;
   }
 
+  const INITIAL_START_CACHE = {};
+  for (const initEv of window.INITIAL_EVENTS || []) {
+    if (initEv.autoStartUtc) INITIAL_START_CACHE[initEv.id] = initEv.autoStartUtc;
+  }
+
   function saveState() {
     invalidateEventsCache();
     try {
       const customEvents = [];
       const officialPatches = [];
-      const officialStartCache = {};
-      for (const initEv of window.INITIAL_EVENTS || []) {
-        if (initEv.autoStartUtc) officialStartCache[initEv.id] = initEv.autoStartUtc;
-      }
       for (const ev of state.events || []) {
         const initEv = INITIAL_EVENTS_MAP.get(ev.id);
         if (!initEv) {
@@ -186,18 +187,21 @@
         let hasDiff = false;
         for (const f of PATCHABLE_FIELDS) {
           const curVal = ev[f];
+          if (curVal === undefined) continue;
           const initVal = initEv[f];
-          if (curVal !== undefined && JSON.stringify(curVal) !== JSON.stringify(initVal)) {
-            patch[f] = curVal;
-            hasDiff = true;
+          if (curVal === initVal) continue;
+          if (Array.isArray(curVal) && Array.isArray(initVal) && curVal.length === initVal.length && curVal.every((v, i) => v === initVal[i])) {
+            continue;
           }
+          patch[f] = curVal;
+          hasDiff = true;
         }
         if (hasDiff) {
           patch.id = ev.id;
           officialPatches.push(patch);
         }
       }
-      const toSave = { ...state, customEvents, officialPatches, officialStartCache };
+      const toSave = { ...state, customEvents, officialPatches, officialStartCache: INITIAL_START_CACHE };
       delete toSave.events;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
     } catch (e) {}
@@ -3970,13 +3974,26 @@
       };
     });
 
+    let colorUpdateTimer = null;
+    const commitColorChange = () => {
+      clearTimeout(colorUpdateTimer);
+      colorUpdateTimer = setTimeout(() => {
+        saveState();
+        render();
+      }, 120);
+    };
+
     settingsBody.querySelectorAll('[data-cat-color]').forEach((el) => {
       el.oninput = () => {
         const ck = el.dataset.catColor;
         if (!state.categoryColors) state.categoryColors = {};
         state.categoryColors[ck] = el.value;
-        saveState();
-        render();
+      };
+      el.onchange = () => {
+        const ck = el.dataset.catColor;
+        if (!state.categoryColors) state.categoryColors = {};
+        state.categoryColors[ck] = el.value;
+        commitColorChange();
       };
     });
 
@@ -3985,8 +4002,12 @@
         const sName = el.dataset.seriesColor;
         if (!state.seriesColors) state.seriesColors = {};
         state.seriesColors[sName] = el.value;
-        saveState();
-        render();
+      };
+      el.onchange = () => {
+        const sName = el.dataset.seriesColor;
+        if (!state.seriesColors) state.seriesColors = {};
+        state.seriesColors[sName] = el.value;
+        commitColorChange();
       };
     });
 
