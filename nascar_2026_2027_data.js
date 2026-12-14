@@ -612,7 +612,7 @@ window.NASCAR_2026_2027_EVENTS = [
     "durationRule": "nascar_race",
     "location": "Daytona International Speedway",
     "url": "https://www.nascar.com/nascar-cup-series/2027/schedule/",
-    "memo": "放送局: FS2\nDaytona International Speedway (70周 / 175マイル)\n※2026年スケジュール参考時刻",
+    "memo": "放送局: FS1\nDaytona International Speedway (70周 / 175マイル)\n※2026年スケジュール参考時刻",
     "source": "NASCAR公式 (2027予想)"
   },
   {
