@@ -72,7 +72,7 @@
   const INITIAL_EVENTS_MAP = new Map((window.INITIAL_EVENTS || []).map((ev) => [ev.id, ev]));
   const PATCHABLE_FIELDS = [
     'customStartUtc', 'customDurationMinutes', 'offsetMinutes', 'excludedDates',
-    'pendingOfficialStartUtc', 'autoUpdatedFromUtc',
+    'pendingOfficialStartUtc', 'autoUpdatedFromUtc', 'isNewOfficial',
     'title', 'location', 'memo', 'url', 'repeat', 'repeatUntil', 'isAllDay',
     'allDayDate', 'allDayEndDate',
     'category', 'series', 'eventGroup', 'gender', 'raceClass'
@@ -82,6 +82,7 @@
 
   function applyOfficialMerge(savedMap, startCache, customList, deletedIds) {
     const deletedSet = new Set(deletedIds || []);
+    const hasStartCache = Boolean(startCache && Object.keys(startCache).length > 0);
     const mergedEvents = [];
     for (const initEv of window.INITIAL_EVENTS || []) {
       if (deletedSet.has(initEv.id)) continue;
@@ -91,9 +92,8 @@
         for (const f of PATCHABLE_FIELDS) {
           if (patch[f] !== undefined) next[f] = patch[f];
         }
-        if (next.pendingOfficialStartUtc && next.pendingOfficialStartUtc === initEv.autoStartUtc) {
-          // 既に通知済みか未確認なら保持
-        }
+      } else if (hasStartCache && !(initEv.id in startCache)) {
+        next.isNewOfficial = true;
       }
       const prevStart = (patch && patch.autoStartUtc) || (startCache && startCache[initEv.id]);
       const officialChanged = prevStart && initEv.autoStartUtc && prevStart !== initEv.autoStartUtc;
@@ -633,7 +633,7 @@
   }
 
   function getNotificationEvents() {
-    return state.events.filter((e) => Boolean(e.pendingOfficialStartUtc || e.autoUpdatedFromUtc));
+    return state.events.filter((e) => Boolean(e.pendingOfficialStartUtc || e.autoUpdatedFromUtc || e.isNewOfficial));
   }
 
   // ---------- ヘッダー＆タブ更新 ----------
@@ -2603,6 +2603,17 @@
           </div>
         </div>
       `;
+    } else if (raw.isNewOfficial) {
+      officialAlertHtml = `
+        <div class="alert-box" style="background:#f0fdf4;border-color:#34c759;">
+          <strong>🆕 定期更新で新しい予定が追加されました</strong><br/>
+          日時: <b>${ev.startParts.dateStr} ${ev.isAllDay ? '終日' : ev.startParts.timeStr}</b>
+          <div class="alert-actions">
+            <button class="mini-btn primary" style="background:#34c759;" id="ack-new-official-btn">確認OK（追加を許可）</button>
+            <button class="mini-btn" style="color:#ff3b30;" id="reject-new-official-btn">削除して却下</button>
+          </div>
+        </div>
+      `;
     }
 
     const timeText = ev.isAllDay
@@ -2734,6 +2745,26 @@
       saveState();
       closeModalBackdrop(eventModalBackdrop);
       showToast('変更を確認しました');
+      render();
+    });
+
+    document.getElementById('ack-new-official-btn')?.addEventListener('click', () => {
+      delete raw.isNewOfficial;
+      saveState();
+      closeModalBackdrop(eventModalBackdrop);
+      showToast('新しい予定を確認しました');
+      render();
+    });
+
+    document.getElementById('reject-new-official-btn')?.addEventListener('click', () => {
+      if ((window.INITIAL_EVENTS || []).some((e) => e.id === raw.id)) {
+        if (!state.deletedOfficialIds) state.deletedOfficialIds = [];
+        if (!state.deletedOfficialIds.includes(raw.id)) state.deletedOfficialIds.push(raw.id);
+      }
+      state.events = state.events.filter((e) => e.id !== raw.id);
+      saveState();
+      closeModalBackdrop(eventModalBackdrop);
+      showToast('追加された予定を却下して削除しました');
       render();
     });
   }
@@ -4416,68 +4447,190 @@
   });
 
   function openNotificationsModal() {
-    const list = getNotificationEvents();
-    const rowsHtml = list.length
-      ? list
-          .map((raw) => {
-            const ev = getEffectiveEvent(raw);
-            const cat = getCategoryStyle(ev.category, ev.series);
-            let statusDesc = '';
-            let badgeHtml = '';
-            if (raw.pendingOfficialStartUtc) {
-              const newP = getZonedParts(raw.pendingOfficialStartUtc);
-              badgeHtml = '<span class="badge-warn">⚠️ 要選択</span>';
-              statusDesc = `手動 ${ev.startParts.timeStr} / 新公式 ${newP.dateStr} ${newP.timeStr}`;
-            } else if (raw.autoUpdatedFromUtc) {
-              const oldP = getZonedParts(raw.autoUpdatedFromUtc);
-              badgeHtml = '<span class="badge-edited" style="color:#007aff;font-weight:700;">🔄 時間変更</span>';
-              statusDesc = `${oldP.timeStr} → ${ev.startParts.timeStr} (${ev.startParts.dateStr})`;
-            }
-            return `
-              <div class="list-event-row" data-notif-id="${raw.id}">
-                <div class="list-color-bar" style="background:${cat.color}"></div>
-                <div class="list-event-info">
-                  <div class="list-event-title">${escapeHtml(ev.title)} ${badgeHtml}</div>
-                  <div class="list-event-sub">${cat.icon} ${escapeHtml(statusDesc)}</div>
-                </div>
-                <div style="font-size:12px;color:#007aff;font-weight:600;flex-shrink:0;">確認 ›</div>
-              </div>
-            `;
-          })
-          .join('')
-      : '<div style="padding:36px 16px;text-align:center;color:#8e8e93;font-size:13px;">変更されたイベントはありません<br/><small>（⚙️設定の「+30分変更テスト」で動作確認できます）</small></div>';
+    const selectedIds = new Set();
 
-    eventModal.innerHTML = `
-      <div class="modal-header">
-        <button class="text-btn" id="close-notif-modal">閉じる</button>
-        <h3 class="modal-title">🔔 更新通知 (${list.length})</h3>
-        ${list.length ? '<button class="text-btn" id="clear-all-notif-btn" style="font-size:13px;">すべて確認</button>' : '<span style="width:40px;"></span>'}
-      </div>
-      <div style="border:0.5px solid #e5e5ea;border-radius:12px;overflow:hidden;">
-        ${rowsHtml}
-      </div>
-    `;
+    const renderNotifModal = () => {
+      const list = getNotificationEvents();
+      // 存在しなくなったIDを除外
+      const validIds = new Set(list.map((r) => r.id));
+      for (const id of [...selectedIds]) {
+        if (!validIds.has(id)) selectedIds.delete(id);
+      }
+
+      const allSelected = list.length > 0 && selectedIds.size === list.length;
+      const rowsHtml = list.length
+        ? list
+            .map((raw) => {
+              const ev = getEffectiveEvent(raw);
+              const cat = getCategoryStyle(ev.category, ev.series);
+              const isChecked = selectedIds.has(raw.id);
+              let statusDesc = '';
+              let badgeHtml = '';
+              if (raw.pendingOfficialStartUtc) {
+                const newP = getZonedParts(raw.pendingOfficialStartUtc);
+                badgeHtml = '<span class="badge-warn">⚠️ 要選択</span>';
+                statusDesc = `手動 ${ev.startParts.timeStr} / 新公式 ${newP.dateStr} ${newP.timeStr}`;
+              } else if (raw.autoUpdatedFromUtc) {
+                const oldP = getZonedParts(raw.autoUpdatedFromUtc);
+                badgeHtml = '<span class="badge-edited" style="color:#007aff;font-weight:700;">🔄 時間変更</span>';
+                statusDesc = `${oldP.timeStr} → ${ev.startParts.timeStr} (${ev.startParts.dateStr})`;
+              } else if (raw.isNewOfficial) {
+                badgeHtml = '<span class="badge-edited" style="color:#34c759;font-weight:700;">🆕 新規追加</span>';
+                statusDesc = `${ev.startParts.dateStr} ${ev.isAllDay ? '終日' : ev.startParts.timeStr}`;
+              }
+              return `
+                <div class="list-event-row" data-notif-id="${raw.id}" style="gap:8px;${isChecked ? 'background:#f0f7ff;' : ''}">
+                  <label class="notif-check-wrap" style="display:flex;align-items:center;padding:6px 4px 6px 0;cursor:pointer;" onclick="event.stopPropagation()">
+                    <input type="checkbox" data-notif-check="${raw.id}" ${isChecked ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--ios-red);cursor:pointer;" />
+                  </label>
+                  <div class="list-color-bar" style="background:${cat.color}"></div>
+                  <div class="list-event-info">
+                    <div class="list-event-title">${escapeHtml(ev.title)} ${badgeHtml}</div>
+                    <div class="list-event-sub">${cat.icon} ${escapeHtml(statusDesc)}</div>
+                  </div>
+                  <div style="font-size:12px;color:#007aff;font-weight:600;flex-shrink:0;">確認 ›</div>
+                </div>
+              `;
+            })
+            .join('')
+        : '<div style="padding:36px 16px;text-align:center;color:#8e8e93;font-size:13px;">変更されたイベントはありません<br/><small>（⚙️設定の「+30分変更テスト」で動作確認できます）</small></div>';
+
+      const selCount = selectedIds.size;
+      const bulkBarHtml = list.length
+        ? `
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 2px 10px;gap:8px;">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#3a3a3c;cursor:pointer;">
+              <input type="checkbox" id="notif-select-all" ${allSelected ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--ios-red);" />
+              すべて選択 (${selCount}/${list.length})
+            </label>
+          </div>
+        `
+        : '';
+
+      const bulkActionsHtml = list.length
+        ? `
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <button class="mini-btn primary" id="bulk-approve-notif-btn" style="flex:1;padding:11px;font-size:13px;${selCount ? '' : 'opacity:0.45;'}" ${selCount ? '' : 'disabled'}>
+              ✓ 許可 (${selCount})
+            </button>
+            <button class="mini-btn" id="bulk-reject-notif-btn" style="flex:1;padding:11px;font-size:13px;color:#ff3b30;${selCount ? '' : 'opacity:0.45;'}" ${selCount ? '' : 'disabled'}>
+              ✕ 却下 (${selCount})
+            </button>
+          </div>
+          <div style="font-size:11px;color:#8e8e93;margin-top:6px;text-align:center;">
+            許可：新しい公式時刻を適用 ／ 却下：変更前の時刻・手動設定を維持
+          </div>
+        `
+        : '';
+
+      eventModal.innerHTML = `
+        <div class="modal-header">
+          <button class="text-btn" id="close-notif-modal">閉じる</button>
+          <h3 class="modal-title">🔔 更新通知 (${list.length})</h3>
+          ${list.length ? '<button class="text-btn" id="clear-all-notif-btn" style="font-size:13px;">すべて確認</button>' : '<span style="width:40px;"></span>'}
+        </div>
+        ${bulkBarHtml}
+        <div style="border:0.5px solid #e5e5ea;border-radius:12px;overflow:hidden;max-height:52vh;overflow-y:auto;">
+          ${rowsHtml}
+        </div>
+        ${bulkActionsHtml}
+      `;
+
+      document.getElementById('close-notif-modal').onclick = () => closeModalBackdrop(eventModalBackdrop);
+
+      document.getElementById('notif-select-all')?.addEventListener('change', (e) => {
+        if (e.target.checked) list.forEach((r) => selectedIds.add(r.id));
+        else selectedIds.clear();
+        renderNotifModal();
+      });
+
+      eventModal.querySelectorAll('[data-notif-check]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.notifCheck;
+          if (cb.checked) selectedIds.add(id);
+          else selectedIds.delete(id);
+          renderNotifModal();
+        });
+      });
+
+      document.getElementById('bulk-approve-notif-btn')?.addEventListener('click', () => {
+        if (!selectedIds.size) return;
+        let count = 0;
+        for (const raw of state.events) {
+          if (!selectedIds.has(raw.id)) continue;
+          if (raw.pendingOfficialStartUtc) {
+            raw.autoStartUtc = raw.pendingOfficialStartUtc;
+            delete raw.pendingOfficialStartUtc;
+            delete raw.customStartUtc;
+            delete raw.editedFromAutoUtc;
+          }
+          delete raw.autoUpdatedFromUtc;
+          delete raw.isNewOfficial;
+          count++;
+        }
+        selectedIds.clear();
+        saveState();
+        render();
+        showToast(`${count}件の更新・追加を許可しました`);
+        if (getNotificationEvents().length === 0) closeModalBackdrop(eventModalBackdrop);
+        else renderNotifModal();
+      });
+
+      document.getElementById('bulk-reject-notif-btn')?.addEventListener('click', () => {
+        if (!selectedIds.size) return;
+        let count = 0;
+        const removeIds = new Set();
+        for (const raw of state.events) {
+          if (!selectedIds.has(raw.id)) continue;
+          if (raw.pendingOfficialStartUtc) {
+            raw.autoStartUtc = raw.pendingOfficialStartUtc;
+            raw.editedFromAutoUtc = raw.pendingOfficialStartUtc;
+            delete raw.pendingOfficialStartUtc;
+          } else if (raw.autoUpdatedFromUtc) {
+            raw.customStartUtc = raw.autoUpdatedFromUtc;
+            raw.editedFromAutoUtc = raw.autoStartUtc;
+            delete raw.autoUpdatedFromUtc;
+          } else if (raw.isNewOfficial) {
+            if (!state.deletedOfficialIds) state.deletedOfficialIds = [];
+            if (!state.deletedOfficialIds.includes(raw.id)) state.deletedOfficialIds.push(raw.id);
+            removeIds.add(raw.id);
+          }
+          count++;
+        }
+        if (removeIds.size > 0) {
+          state.events = state.events.filter((e) => !removeIds.has(e.id));
+        }
+        selectedIds.clear();
+        saveState();
+        render();
+        showToast(`${count}件の変更・追加を却下しました`);
+        if (getNotificationEvents().length === 0) closeModalBackdrop(eventModalBackdrop);
+        else renderNotifModal();
+      });
+
+      document.getElementById('clear-all-notif-btn')?.addEventListener('click', () => {
+        for (const raw of state.events) {
+          delete raw.autoUpdatedFromUtc;
+          delete raw.isNewOfficial;
+          if (raw.pendingOfficialStartUtc) {
+            raw.autoStartUtc = raw.pendingOfficialStartUtc;
+            raw.editedFromAutoUtc = raw.pendingOfficialStartUtc;
+            delete raw.pendingOfficialStartUtc;
+          }
+        }
+        saveState();
+        closeModalBackdrop(eventModalBackdrop);
+        showToast('すべての通知を確認済みにしました');
+        render();
+      });
+
+      eventModal.querySelectorAll('[data-notif-id]').forEach((row) => {
+        row.addEventListener('click', () => openEventModal(row.dataset.notifId));
+      });
+    };
 
     openModalBackdrop(eventModalBackdrop);
-    document.getElementById('close-notif-modal').onclick = () => closeModalBackdrop(eventModalBackdrop);
-    document.getElementById('clear-all-notif-btn')?.addEventListener('click', () => {
-      for (const raw of state.events) {
-        delete raw.autoUpdatedFromUtc;
-        if (raw.pendingOfficialStartUtc) {
-          raw.autoStartUtc = raw.pendingOfficialStartUtc;
-          raw.editedFromAutoUtc = raw.pendingOfficialStartUtc;
-          delete raw.pendingOfficialStartUtc;
-        }
-      }
-      saveState();
-      closeModalBackdrop(eventModalBackdrop);
-      showToast('すべての通知を確認済みにしました');
-      render();
-    });
-
-    eventModal.querySelectorAll('[data-notif-id]').forEach((row) => {
-      row.addEventListener('click', () => openEventModal(row.dataset.notifId));
-    });
+    renderNotifModal();
   }
 
   addEventBtn.addEventListener('click', () => openNewPersonalModal(null));
