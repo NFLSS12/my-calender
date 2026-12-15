@@ -74,6 +74,7 @@
     'customStartUtc', 'customDurationMinutes', 'offsetMinutes', 'excludedDates',
     'pendingOfficialStartUtc', 'autoUpdatedFromUtc',
     'title', 'location', 'memo', 'url', 'repeat', 'repeatUntil', 'isAllDay',
+    'allDayDate', 'allDayEndDate',
     'category', 'series', 'eventGroup', 'gender', 'raceClass'
   ];
 
@@ -360,7 +361,29 @@
       const base = getEffectiveEvent(raw);
       const repeat = raw.repeat || 'none';
       if (repeat === 'none') {
-        expanded.push({ ...base, occurrenceDate: base.startParts.dateStr, isRecurring: false });
+        const startDs = base.startParts.dateStr;
+        const multiEndDs =
+          base.isAllDay && raw.allDayEndDate && raw.allDayEndDate > startDs
+            ? raw.allDayEndDate
+            : base.isAllDay && base.durationMin > 1440
+            ? addDays(startDs, Math.floor((base.durationMin - 1) / 1440))
+            : null;
+        if (multiEndDs && multiEndDs > startDs) {
+          let curDs = startDs;
+          let guard = 0;
+          while (curDs <= multiEndDs && guard < 60) {
+            expanded.push({
+              ...base,
+              occurrenceDate: curDs,
+              isRecurring: false,
+              startParts: { ...base.startParts, dateStr: curDs }
+            });
+            curDs = addDays(curDs, 1);
+            guard++;
+          }
+        } else {
+          expanded.push({ ...base, occurrenceDate: base.startParts.dateStr, isRecurring: false });
+        }
         continue;
       }
 
@@ -2378,15 +2401,20 @@
     });
   }
 
-  function bindDurationAndEndTimeSync(startDateId, startTimeId, endDateId, endTimeId, durationId) {
+  function bindDurationAndEndTimeSync(startDateId, startTimeId, endDateId, endTimeId, durationId, alldayId) {
     const sdEl = document.getElementById(startDateId);
     const stEl = document.getElementById(startTimeId);
     const edEl = document.getElementById(endDateId);
     const etEl = document.getElementById(endTimeId);
     const durEl = document.getElementById(durationId);
+    const adEl = alldayId ? document.getElementById(alldayId) : null;
     if (!sdEl || !stEl || !edEl || !etEl || !durEl) return;
 
     const updateEndFromDuration = () => {
+      if (adEl && adEl.checked) {
+        if (sdEl.value && (!edEl.value || edEl.value < sdEl.value)) edEl.value = sdEl.value;
+        return;
+      }
       if (!sdEl.value || !stEl.value) return;
       const startMs = Date.parse(zonedLocalToUtcIso(sdEl.value, stEl.value));
       const dur = Math.max(15, parseInt(durEl.value, 10) || 60);
@@ -2396,6 +2424,10 @@
     };
 
     const updateDurationFromEnd = (autoWrapNextDay = false) => {
+      if (adEl && adEl.checked) {
+        if (sdEl.value && edEl.value && edEl.value < sdEl.value) edEl.value = sdEl.value;
+        return;
+      }
       if (!sdEl.value || !stEl.value || !edEl.value || !etEl.value) return;
       const startMs = Date.parse(zonedLocalToUtcIso(sdEl.value, stEl.value));
       let endMs = Date.parse(zonedLocalToUtcIso(edEl.value, etEl.value));
@@ -2975,19 +3007,21 @@
           <span class="ios-slider"></span>
         </label>
       </div>
-      <div class="form-field">
-        <label>開始日 (${getTzShortLabel(getActiveTimeZone())})</label>
-        <input type="date" id="edit-date" value="${ev.startParts.dateStr}" />
+      <div class="form-field" style="display:flex;gap:8px;">
+        <div style="flex:1;">
+          <label>開始日 (${getTzShortLabel(getActiveTimeZone())})</label>
+          <input type="date" id="edit-date" value="${ev.startParts.dateStr}" />
+        </div>
+        <div style="flex:1;">
+          <label>終了日</label>
+          <input type="date" id="edit-end-date" value="${raw.isAllDay ? (raw.allDayEndDate && raw.allDayEndDate >= ev.startParts.dateStr ? raw.allDayEndDate : ev.startParts.dateStr) : ev.endParts.dateStr}" />
+        </div>
       </div>
       <div id="edit-time-fields" class="${raw.isAllDay ? 'hidden' : ''}">
-        <div class="form-field">
-          <label>開始時刻 (${getTzShortLabel(getActiveTimeZone())}) ${ev.isManuallyEdited ? '· ✏️手動調整済み' : ''}</label>
-          <input type="time" id="edit-time" value="${ev.startParts.timeStr}" />
-        </div>
         <div class="form-field" style="display:flex;gap:8px;">
           <div style="flex:1;">
-            <label>終了日</label>
-            <input type="date" id="edit-end-date" value="${ev.endParts.dateStr}" />
+            <label>開始時刻 (${getTzShortLabel(getActiveTimeZone())}) ${ev.isManuallyEdited ? '· ✏️' : ''}</label>
+            <input type="time" id="edit-time" value="${ev.startParts.timeStr}" />
           </div>
           <div style="flex:1;">
             <label>終了時刻</label>
@@ -3049,7 +3083,7 @@
       document.getElementById('edit-repeat-until-wrap').classList.toggle('hidden', e.target.value === 'none');
     };
     bindThreeLevelSelectors('edit', raw.series || '', raw.eventGroup || '', raw.gender || 'men', raw.raceClass || 'other');
-    bindDurationAndEndTimeSync('edit-date', 'edit-time', 'edit-end-date', 'edit-end-time', 'edit-duration');
+    bindDurationAndEndTimeSync('edit-date', 'edit-time', 'edit-end-date', 'edit-end-time', 'edit-duration', 'edit-allday');
 
     const doSave = () => {
       const newTitle = document.getElementById('edit-title').value.trim();
@@ -3059,6 +3093,7 @@
       const newMemo = document.getElementById('edit-memo').value;
       const isAllDay = document.getElementById('edit-allday').checked;
       const newDate = document.getElementById('edit-date').value;
+      const newEndDate = document.getElementById('edit-end-date').value;
       const newTime = document.getElementById('edit-time').value;
       const newRule = document.getElementById('edit-rule').value;
       const newOffset = parseInt(document.getElementById('edit-offset').value, 10) || 0;
@@ -3085,8 +3120,14 @@
       raw.isAllDay = isAllDay;
       if (isAllDay) {
         raw.allDayDate = newDate;
+        if (newEndDate && newEndDate > newDate) {
+          raw.allDayEndDate = newEndDate;
+        } else {
+          delete raw.allDayEndDate;
+        }
       } else {
         delete raw.allDayDate;
+        delete raw.allDayEndDate;
         raw.offsetMinutes = newOffset;
         if (newOffset !== 0) {
           delete raw.customStartUtc;
@@ -3211,19 +3252,21 @@
           <span class="ios-slider"></span>
         </label>
       </div>
-      <div class="form-field">
-        <label>開始日</label>
-        <input type="date" id="new-date" value="${initDate}" />
+      <div class="form-field" style="display:flex;gap:8px;">
+        <div style="flex:1;">
+          <label>開始日</label>
+          <input type="date" id="new-date" value="${initDate}" />
+        </div>
+        <div style="flex:1;">
+          <label>終了日</label>
+          <input type="date" id="new-end-date" value="${initEndDate}" />
+        </div>
       </div>
       <div id="new-time-fields" class="${initAllDay ? 'hidden' : ''}">
-        <div class="form-field">
-          <label>開始時刻 (${getTzShortLabel(getActiveTimeZone())})</label>
-          <input type="time" id="new-time" value="${initTime}" />
-        </div>
         <div class="form-field" style="display:flex;gap:8px;">
           <div style="flex:1;">
-            <label>終了日</label>
-            <input type="date" id="new-end-date" value="${initEndDate}" />
+            <label>開始時刻 (${getTzShortLabel(getActiveTimeZone())})</label>
+            <input type="time" id="new-time" value="${initTime}" />
           </div>
           <div style="flex:1;">
             <label>終了時刻</label>
@@ -3276,12 +3319,13 @@
         ? state.selectedCyclingClassFilter
         : 'UWT');
     bindThreeLevelSelectors('new', initSeries, initGroup, initCycGender, initCycClass);
-    bindDurationAndEndTimeSync('new-date', 'new-time', 'new-end-date', 'new-end-time', 'new-duration');
+    bindDurationAndEndTimeSync('new-date', 'new-time', 'new-end-date', 'new-end-time', 'new-duration', 'new-allday');
     document.getElementById('create-personal-btn').onclick = () => {
       const title = document.getElementById('new-title').value.trim() || '新しい予定';
       const { category, series, eventGroup, gender, raceClass } = readThreeLevelValues('new');
       const isAllDay = document.getElementById('new-allday').checked;
       const dateStr = document.getElementById('new-date').value;
+      const endDateStr = document.getElementById('new-end-date').value;
       const timeStr = document.getElementById('new-time').value;
       const durationMinutes = parseInt(document.getElementById('new-duration').value, 10) || 60;
       const location = document.getElementById('new-location').value.trim();
@@ -3299,6 +3343,7 @@
         title,
         isAllDay,
         allDayDate: isAllDay ? dateStr : undefined,
+        allDayEndDate: isAllDay && endDateStr && endDateStr > dateStr ? endDateStr : undefined,
         autoStartUtc: zonedLocalToUtcIso(dateStr, isAllDay ? '00:00' : timeStr),
         durationRule: 'custom',
         durationMinutes,
