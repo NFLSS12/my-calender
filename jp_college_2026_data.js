@@ -1,7 +1,7 @@
 // Auto-generated from KCFA and Kansai Collegiate American Football Association
 window.JP_COLLEGE_2026_EVENTS = [
   {
-    "id": "kcfa-top8-20260827-1-9222",
+    "id": "kcfa-top8-20260827-1-7434",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -16,7 +16,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kcfa-top8-20260828-1-4125",
+    "id": "kcfa-top8-20260828-1-1627",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -31,7 +31,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kcfa-top8-20260829-1-1133",
+    "id": "kcfa-top8-20260829-1-8827",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -46,7 +46,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kcfa-top8-20260830-1-4694",
+    "id": "kcfa-top8-20260830-1-1683",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -61,7 +61,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20260904-77282",
+    "id": "kansai-div1-20260904-82462",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -76,7 +76,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kansai-div1-20260905-3401",
+    "id": "kansai-div1-20260905-46125",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -91,7 +91,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kansai-div1-20260905-38364",
+    "id": "kansai-div1-20260905-84832",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -106,7 +106,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kansai-div1-20260906-51593",
+    "id": "kansai-div1-20260906-79038",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -121,7 +121,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20260912-1-5891",
+    "id": "kcfa-top8-20260912-1-3704",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -136,7 +136,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20260912-71783",
+    "id": "kansai-div1-20260912-40496",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -151,7 +151,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20260912-2-9728",
+    "id": "kcfa-top8-20260912-2-6596",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -166,7 +166,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20260912-31399",
+    "id": "kansai-div1-20260912-26989",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -181,7 +181,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20260913-1-6736",
+    "id": "kcfa-top8-20260913-1-209",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -196,7 +196,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20260913-70243",
+    "id": "kansai-div1-20260913-43667",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -211,7 +211,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20260913-2-3614",
+    "id": "kcfa-top8-20260913-2-6628",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -226,7 +226,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20260913-172",
+    "id": "kansai-div1-20260913-85601",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -241,7 +241,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20260926-1-1653",
+    "id": "kcfa-top8-20260926-1-1618",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -256,7 +256,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20260926-88300",
+    "id": "kansai-div1-20260926-44664",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -271,7 +271,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20260926-2-4787",
+    "id": "kcfa-top8-20260926-2-8285",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -286,7 +286,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20260926-69568",
+    "id": "kansai-div1-20260926-62592",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -301,7 +301,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20260927-1-7452",
+    "id": "kcfa-top8-20260927-1-4473",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -316,7 +316,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20260927-64104",
+    "id": "kansai-div1-20260927-12336",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -331,7 +331,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20260927-2-7705",
+    "id": "kcfa-top8-20260927-2-1904",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -346,7 +346,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20260927-95183",
+    "id": "kansai-div1-20260927-59268",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -361,7 +361,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20261003-1-8753",
+    "id": "kcfa-top8-20261003-1-4347",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -376,7 +376,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20261003-76056",
+    "id": "kansai-div1-20261003-80785",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -391,7 +391,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20261003-2-8939",
+    "id": "kcfa-top8-20261003-2-2153",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -406,7 +406,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20261003-57271",
+    "id": "kansai-div1-20261003-92128",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -421,7 +421,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20261004-1-7267",
+    "id": "kcfa-top8-20261004-1-8317",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -436,7 +436,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20261004-80124",
+    "id": "kansai-div1-20261004-11626",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -451,7 +451,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20261004-2-3924",
+    "id": "kcfa-top8-20261004-2-9985",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -466,7 +466,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20261004-36048",
+    "id": "kansai-div1-20261004-60853",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -481,7 +481,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20261017-1-7854",
+    "id": "kcfa-top8-20261017-1-6146",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -496,7 +496,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20261017-64156",
+    "id": "kansai-div1-20261017-84820",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -511,7 +511,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20261017-2-4305",
+    "id": "kcfa-top8-20261017-2-7205",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -526,7 +526,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20261017-17618",
+    "id": "kansai-div1-20261017-16280",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -541,7 +541,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20261018-1-4088",
+    "id": "kcfa-top8-20261018-1-3453",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -556,7 +556,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20261018-22656",
+    "id": "kansai-div1-20261018-42936",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -571,7 +571,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20261018-2-3783",
+    "id": "kcfa-top8-20261018-2-1640",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -586,7 +586,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20261018-37402",
+    "id": "kansai-div1-20261018-69660",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -601,7 +601,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20261031-1-3413",
+    "id": "kcfa-top8-20261031-1-7662",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -616,7 +616,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20261031-49356",
+    "id": "kansai-div1-20261031-19056",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -631,7 +631,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20261031-2-2260",
+    "id": "kcfa-top8-20261031-2-5856",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -646,7 +646,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20261031-64329",
+    "id": "kansai-div1-20261031-46709",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -661,7 +661,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20261101-1-7627",
+    "id": "kcfa-top8-20261101-1-3569",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -676,7 +676,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kcfa-po-20261101-94885",
+    "id": "kcfa-po-20261101-40621",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -691,7 +691,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20261101-32729",
+    "id": "kansai-div1-20261101-37247",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -706,7 +706,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20261101-2-8944",
+    "id": "kcfa-top8-20261101-2-8748",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -721,7 +721,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20261101-94528",
+    "id": "kansai-div1-20261101-21375",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -736,7 +736,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-po-20261108-82967",
+    "id": "kcfa-po-20261108-61220",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -751,7 +751,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kcfa-top8-20261114-1-2644",
+    "id": "kcfa-top8-20261114-1-5543",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -766,7 +766,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20261114-55065",
+    "id": "kansai-div1-20261114-47784",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -781,7 +781,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-po-20261114-9652",
+    "id": "kcfa-po-20261114-31055",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -796,7 +796,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kcfa-top8-20261114-2-1311",
+    "id": "kcfa-top8-20261114-2-749",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -811,7 +811,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20261114-41843",
+    "id": "kansai-div1-20261114-87003",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -826,7 +826,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20261115-1-7496",
+    "id": "kcfa-top8-20261115-1-5948",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -841,7 +841,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20261115-76901",
+    "id": "kansai-div1-20261115-5312",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -856,7 +856,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-top8-20261115-2-1955",
+    "id": "kcfa-top8-20261115-2-3029",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -871,7 +871,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kansai-div1-20261115-69153",
+    "id": "kansai-div1-20261115-68352",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -886,7 +886,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "関西学生連盟"
   },
   {
-    "id": "kcfa-po-20261122-76696",
+    "id": "kcfa-po-20261122-8420",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -901,7 +901,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kcfa-po-20261128-62921",
+    "id": "kcfa-po-20261128-91738",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -916,7 +916,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kcfa-po-20261128-80240",
+    "id": "kcfa-po-20261128-98685",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -931,7 +931,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kcfa-po-20261129-7184",
+    "id": "kcfa-po-20261129-52411",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -946,7 +946,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kcfa-po-20261129-70720",
+    "id": "kcfa-po-20261129-91466",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -961,7 +961,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kcfa-po-20261205-26155",
+    "id": "kcfa-po-20261205-65285",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -976,7 +976,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kcfa-po-20261206-93000",
+    "id": "kcfa-po-20261206-28381",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -991,7 +991,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kcfa-promo-20261219-75779",
+    "id": "kcfa-promo-20261219-5208",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -1006,7 +1006,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kcfa-promo-20261219-64423",
+    "id": "kcfa-promo-20261219-79110",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
@@ -1021,7 +1021,7 @@ window.JP_COLLEGE_2026_EVENTS = [
     "source": "KCFA"
   },
   {
-    "id": "kcfa-po-20261220-82046",
+    "id": "kcfa-po-20261220-91741",
     "category": "football",
     "series": "学生アメフト",
     "season": "2026",
