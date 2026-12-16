@@ -12,7 +12,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "St. Petersburg, Florida",
     "url": "https://www.indycar.com/Schedule/2027/St-Petersburg",
-    "memo": "放送局: FS2, FOX One\nStreets of St. Petersburg / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nFirestone Grand Prix of St. Petersburg / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -27,7 +27,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "St. Petersburg, Florida",
     "url": "https://www.indycar.com/Schedule/2027/St-Petersburg",
-    "memo": "放送局: FS1, FOX One\nStreets of St. Petersburg / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nFirestone Grand Prix of St. Petersburg / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -42,7 +42,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "St. Petersburg, Florida",
     "url": "https://www.indycar.com/Schedule/2027/St-Petersburg",
-    "memo": "放送局: FS2, FOX One\nStreets of St. Petersburg / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nFirestone Grand Prix of St. Petersburg / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -57,7 +57,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_race",
     "location": "St. Petersburg, Florida",
     "url": "https://www.indycar.com/Schedule/2027/St-Petersburg",
-    "memo": "放送局: FOX, FOX One\nStreets of St. Petersburg / 2026年スケジュール参考時刻",
+    "memo": "放送局: FOX, FOX One\nFirestone Grand Prix of St. Petersburg / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -72,7 +72,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Avondale, Arizona",
     "url": "https://www.indycar.com/Schedule/2027/Phoenix",
-    "memo": "放送局: FS2, FOX One\nPhoenix Raceway / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nWurth 250 / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -87,7 +87,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Avondale, Arizona",
     "url": "https://www.indycar.com/Schedule/2027/Phoenix",
-    "memo": "放送局: FS1, FOX One\nPhoenix Raceway / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nWurth 250 / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -102,7 +102,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "Avondale, Arizona",
     "url": "https://www.indycar.com/Schedule/2027/Phoenix",
-    "memo": "放送局: FS1, FOX One\nPhoenix Raceway / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nWurth 250 / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -117,7 +117,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_race",
     "location": "Avondale, Arizona",
     "url": "https://www.indycar.com/Schedule/2027/Phoenix",
-    "memo": "放送局: FOX, FOX One\nPhoenix Raceway / 2026年スケジュール参考時刻",
+    "memo": "放送局: FOX, FOX One\nWurth 250 / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -132,7 +132,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Arlington, Texas",
     "url": "https://www.indycar.com/Schedule/2027/Arlington",
-    "memo": "放送局: FS2, FOX One\nStreets of Arlington / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nJava House Grand Prix of Arlington / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -147,7 +147,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Arlington, Texas",
     "url": "https://www.indycar.com/Schedule/2027/Arlington",
-    "memo": "放送局: FS1, FOX One\nStreets of Arlington / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nJava House Grand Prix of Arlington / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -162,7 +162,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "Arlington, Texas",
     "url": "https://www.indycar.com/Schedule/2027/Arlington",
-    "memo": "放送局: FS2, FOX One\nStreets of Arlington / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nJava House Grand Prix of Arlington / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -177,7 +177,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_race",
     "location": "Arlington, Texas",
     "url": "https://www.indycar.com/Schedule/2027/Arlington",
-    "memo": "放送局: FOX, FOX One\nStreets of Arlington / 2026年スケジュール参考時刻",
+    "memo": "放送局: FOX, FOX One\nJava House Grand Prix of Arlington / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -192,7 +192,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Birmingham, Alabama",
     "url": "https://www.indycar.com/Schedule/2027/Barber",
-    "memo": "放送局: FS2, FOX One\nBarber Motorsports Park / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nChildren's of Alabama Indy Grand Prix / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -207,7 +207,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Birmingham, Alabama",
     "url": "https://www.indycar.com/Schedule/2027/Barber",
-    "memo": "放送局: FS1, FOX One\nBarber Motorsports Park / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nChildren's of Alabama Indy Grand Prix / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -222,7 +222,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "Birmingham, Alabama",
     "url": "https://www.indycar.com/Schedule/2027/Barber",
-    "memo": "放送局: FS1, FOX One\nBarber Motorsports Park / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nChildren's of Alabama Indy Grand Prix / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -237,7 +237,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_race",
     "location": "Birmingham, Alabama",
     "url": "https://www.indycar.com/Schedule/2027/Barber",
-    "memo": "放送局: FOX, FOX One\nBarber Motorsports Park / 2026年スケジュール参考時刻",
+    "memo": "放送局: FOX, FOX One\nChildren's of Alabama Indy Grand Prix / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -252,7 +252,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Long Beach, California",
     "url": "https://www.indycar.com/Schedule/2027/Long-Beach",
-    "memo": "放送局: FS1, FOX One\nStreets of Long Beach / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nAcura Grand Prix of Long Beach / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -267,7 +267,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Long Beach, California",
     "url": "https://www.indycar.com/Schedule/2027/Long-Beach",
-    "memo": "放送局: FS2, FOX One\nStreets of Long Beach / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nAcura Grand Prix of Long Beach / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -282,7 +282,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "Long Beach, California",
     "url": "https://www.indycar.com/Schedule/2027/Long-Beach",
-    "memo": "放送局: FS1, FOX One\nStreets of Long Beach / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nAcura Grand Prix of Long Beach / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -297,7 +297,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_race",
     "location": "Long Beach, California",
     "url": "https://www.indycar.com/Schedule/2027/Long-Beach",
-    "memo": "放送局: FOX, FOX One\nStreets of Long Beach / 2026年スケジュール参考時刻",
+    "memo": "放送局: FOX, FOX One\nAcura Grand Prix of Long Beach / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -372,7 +372,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Indianapolis, Indiana",
     "url": "https://www.indycar.com/Schedule/2027/Indianapolis",
-    "memo": "放送局: FS2, FOX One\nIndianapolis Motor Speedway Road Course / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nSonsio Grand Prix / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -387,7 +387,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Indianapolis, Indiana",
     "url": "https://www.indycar.com/Schedule/2027/Indianapolis",
-    "memo": "放送局: FS1, FOX One\nIndianapolis Motor Speedway Road Course / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nSonsio Grand Prix / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -402,7 +402,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "Indianapolis, Indiana",
     "url": "https://www.indycar.com/Schedule/2027/Indianapolis",
-    "memo": "放送局: FS2, FOX One\nIndianapolis Motor Speedway Road Course / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nSonsio Grand Prix / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -417,7 +417,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "Indianapolis, Indiana",
     "url": "https://www.indycar.com/Schedule/2027/Indianapolis",
-    "memo": "放送局: FS1, FOX One\nIndianapolis Motor Speedway Road Course / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nSonsio Grand Prix / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -432,7 +432,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_race",
     "location": "Indianapolis, Indiana",
     "url": "https://www.indycar.com/Schedule/2027/Indianapolis",
-    "memo": "放送局: FOX, FOX One\nIndianapolis Motor Speedway Road Course / 2026年スケジュール参考時刻",
+    "memo": "放送局: FOX, FOX One\nSonsio Grand Prix / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -612,7 +612,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Detroit, Michigan",
     "url": "https://www.indycar.com/Schedule/2027/Detroit",
-    "memo": "放送局: FS2, FOX One\nStreets of Detroit / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nChevrolet Detroit Grand Prix / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -627,7 +627,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Detroit, Michigan",
     "url": "https://www.indycar.com/Schedule/2027/Detroit",
-    "memo": "放送局: FS1, FOX One\nStreets of Detroit / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nChevrolet Detroit Grand Prix / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -642,7 +642,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "Detroit, Michigan",
     "url": "https://www.indycar.com/Schedule/2027/Detroit",
-    "memo": "放送局: FS1, FOX One\nStreets of Detroit / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nChevrolet Detroit Grand Prix / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -657,7 +657,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_race",
     "location": "Detroit, Michigan",
     "url": "https://www.indycar.com/Schedule/2027/Detroit",
-    "memo": "放送局: FOX, FOX One\nStreets of Detroit / 2026年スケジュール参考時刻",
+    "memo": "放送局: FOX, FOX One\nChevrolet Detroit Grand Prix / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -672,7 +672,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Madison, Illinois",
     "url": "https://www.indycar.com/Schedule/2027/WWTR",
-    "memo": "放送局: FS1, FOX One\nWorld Wide Technology Raceway / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nBommarito Automotive Group 500 / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -687,7 +687,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "Madison, Illinois",
     "url": "https://www.indycar.com/Schedule/2027/WWTR",
-    "memo": "放送局: FS2, FOX One\nWorld Wide Technology Raceway / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nBommarito Automotive Group 500 / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -702,7 +702,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Madison, Illinois",
     "url": "https://www.indycar.com/Schedule/2027/WWTR",
-    "memo": "放送局: FS1, FOX One\nWorld Wide Technology Raceway / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nBommarito Automotive Group 500 / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -717,7 +717,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_race",
     "location": "Madison, Illinois",
     "url": "https://www.indycar.com/Schedule/2027/WWTR",
-    "memo": "放送局: FOX, FOX One\nWorld Wide Technology Raceway / 2026年スケジュール参考時刻",
+    "memo": "放送局: FOX, FOX One\nBommarito Automotive Group 500 / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -732,7 +732,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Elkhart Lake, Wisconsin",
     "url": "https://www.indycar.com/Schedule/2027/Road-America",
-    "memo": "放送局: FS2, FOX One\nRoad America / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nXPEL Grand Prix at Road America / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -747,7 +747,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Elkhart Lake, Wisconsin",
     "url": "https://www.indycar.com/Schedule/2027/Road-America",
-    "memo": "放送局: FS1, FOX One\nRoad America / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nXPEL Grand Prix at Road America / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -762,7 +762,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "Elkhart Lake, Wisconsin",
     "url": "https://www.indycar.com/Schedule/2027/Road-America",
-    "memo": "放送局: FS1, FOX One\nRoad America / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nXPEL Grand Prix at Road America / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -777,7 +777,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_race",
     "location": "Elkhart Lake, Wisconsin",
     "url": "https://www.indycar.com/Schedule/2027/Road-America",
-    "memo": "放送局: FOX, FOX One\nRoad America / 2026年スケジュール参考時刻",
+    "memo": "放送局: FOX, FOX One\nXPEL Grand Prix at Road America / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -792,7 +792,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Lexington, Ohio",
     "url": "https://www.indycar.com/Schedule/2027/Mid-Ohio",
-    "memo": "放送局: FS1, FOX One\nMid-Ohio Sports Car Course / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nHonda Indy 200 at Mid-Ohio / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -807,7 +807,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Lexington, Ohio",
     "url": "https://www.indycar.com/Schedule/2027/Mid-Ohio",
-    "memo": "放送局: FS1, FOX One\nMid-Ohio Sports Car Course / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nHonda Indy 200 at Mid-Ohio / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -822,7 +822,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "Lexington, Ohio",
     "url": "https://www.indycar.com/Schedule/2027/Mid-Ohio",
-    "memo": "放送局: FS1, FOX One\nMid-Ohio Sports Car Course / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nHonda Indy 200 at Mid-Ohio / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -837,7 +837,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_race",
     "location": "Lexington, Ohio",
     "url": "https://www.indycar.com/Schedule/2027/Mid-Ohio",
-    "memo": "放送局: FOX, FOX One\nMid-Ohio Sports Car Course / 2026年スケジュール参考時刻",
+    "memo": "放送局: FOX, FOX One\nHonda Indy 200 at Mid-Ohio / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -912,7 +912,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Portland, Oregon",
     "url": "https://www.indycar.com/Schedule/2027/Portland",
-    "memo": "放送局: FS1, FOX One\nPortland International Raceway / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nOnlyBulls Grand Prix of Portland / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -927,7 +927,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Portland, Oregon",
     "url": "https://www.indycar.com/Schedule/2027/Portland",
-    "memo": "放送局: FS1, FOX One\nPortland International Raceway / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nOnlyBulls Grand Prix of Portland / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -942,7 +942,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "Portland, Oregon",
     "url": "https://www.indycar.com/Schedule/2027/Portland",
-    "memo": "放送局: FS1, FOX One\nPortland International Raceway / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nOnlyBulls Grand Prix of Portland / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -957,7 +957,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_race",
     "location": "Portland, Oregon",
     "url": "https://www.indycar.com/Schedule/2027/Portland",
-    "memo": "放送局: FOX, FOX One\nPortland International Raceway / 2026年スケジュール参考時刻",
+    "memo": "放送局: FOX, FOX One\nOnlyBulls Grand Prix of Portland / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -972,7 +972,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Markham, Ontario",
     "url": "https://www.indycar.com/Schedule/2027/Markham",
-    "memo": "放送局: FS2, FOX One\nStreets of Markham / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nOntario Honda Dealers Indy at Markham / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -987,7 +987,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Markham, Ontario",
     "url": "https://www.indycar.com/Schedule/2027/Markham",
-    "memo": "放送局: FS1, FOX One\nStreets of Markham / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nOntario Honda Dealers Indy at Markham / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -1002,7 +1002,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "Markham, Ontario",
     "url": "https://www.indycar.com/Schedule/2027/Markham",
-    "memo": "放送局: Fox One, FOX One\nStreets of Markham / 2026年スケジュール参考時刻",
+    "memo": "放送局: Fox One, FOX One\nOntario Honda Dealers Indy at Markham / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -1017,7 +1017,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "Markham, Ontario",
     "url": "https://www.indycar.com/Schedule/2027/Markham",
-    "memo": "放送局: FS2, FOX One\nStreets of Markham / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nOntario Honda Dealers Indy at Markham / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -1032,7 +1032,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_race",
     "location": "Markham, Ontario",
     "url": "https://www.indycar.com/Schedule/2027/Markham",
-    "memo": "放送局: FOX, FOX One\nStreets of Markham / 2026年スケジュール参考時刻",
+    "memo": "放送局: FOX, FOX One\nOntario Honda Dealers Indy at Markham / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -1047,7 +1047,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "West Allis, Wisconsin",
     "url": "https://www.indycar.com/Schedule/2027/Milwaukee-Race1",
-    "memo": "放送局: FS1, FOX One\nMilwaukee Mile - Race 1 / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nSnap-on INDYCAR Weekend Race 1 / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -1062,7 +1062,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "West Allis, Wisconsin",
     "url": "https://www.indycar.com/Schedule/2027/Milwaukee-Race1",
-    "memo": "放送局: FS1, FOX One\nMilwaukee Mile - Race 1 / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nSnap-on INDYCAR Weekend Race 1 / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -1077,7 +1077,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_race",
     "location": "West Allis, Wisconsin",
     "url": "https://www.indycar.com/Schedule/2027/Milwaukee-Race1",
-    "memo": "放送局: FOX, FOX One\nMilwaukee Mile - Race 1 / 2026年スケジュール参考時刻",
+    "memo": "放送局: FOX, FOX One\nSnap-on INDYCAR Weekend Race 1 / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -1092,7 +1092,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_race",
     "location": "West Allis, Wisconsin",
     "url": "https://www.indycar.com/Schedule/2027/Milwaukee-Race1",
-    "memo": "放送局: FOX, FOX One\nMilwaukee Mile - Race 1 / 2026年スケジュール参考時刻",
+    "memo": "放送局: FOX, FOX One\nSnap-on INDYCAR Weekend Race 1 / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -1107,7 +1107,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "West Allis, Wisconsin",
     "url": "https://www.indycar.com/Schedule/2027/Milwaukee-Race2",
-    "memo": "放送局: FS1, FOX One\nMilwaukee Mile - Race 2 / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS1, FOX One\nSnap-on INDYCAR Weekend Race 2 / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -1122,7 +1122,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_race",
     "location": "West Allis, Wisconsin",
     "url": "https://www.indycar.com/Schedule/2027/Milwaukee-Race2",
-    "memo": "放送局: FOX, FOX One\nMilwaukee Mile - Race 2 / 2026年スケジュール参考時刻",
+    "memo": "放送局: FOX, FOX One\nSnap-on INDYCAR Weekend Race 2 / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -1137,7 +1137,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Monterey, California",
     "url": "https://www.indycar.com/Schedule/2027/Laguna-Seca",
-    "memo": "放送局: FS2, FOX One\nWeatherTech Raceway Laguna Seca / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nINDYCAR Grand Prix of Monterey / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -1152,7 +1152,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Monterey, California",
     "url": "https://www.indycar.com/Schedule/2027/Laguna-Seca",
-    "memo": "放送局: FS2, FOX One\nWeatherTech Raceway Laguna Seca / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nINDYCAR Grand Prix of Monterey / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -1167,7 +1167,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_quali",
     "location": "Monterey, California",
     "url": "https://www.indycar.com/Schedule/2027/Laguna-Seca",
-    "memo": "放送局: FS2, FOX One\nWeatherTech Raceway Laguna Seca / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nINDYCAR Grand Prix of Monterey / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -1182,7 +1182,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_fp",
     "location": "Monterey, California",
     "url": "https://www.indycar.com/Schedule/2027/Laguna-Seca",
-    "memo": "放送局: FS2, FOX One\nWeatherTech Raceway Laguna Seca / 2026年スケジュール参考時刻",
+    "memo": "放送局: FS2, FOX One\nINDYCAR Grand Prix of Monterey / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   },
   {
@@ -1197,7 +1197,7 @@ window.INDYCAR_2027_EVENTS = [
     "durationRule": "indy_race",
     "location": "Monterey, California",
     "url": "https://www.indycar.com/Schedule/2027/Laguna-Seca",
-    "memo": "放送局: FOX, FOX One\nWeatherTech Raceway Laguna Seca / 2026年スケジュール参考時刻",
+    "memo": "放送局: FOX, FOX One\nINDYCAR Grand Prix of Monterey / 2026年スケジュール参考時刻",
     "source": "IndyCar 2027予想（2026参考）"
   }
 ];
