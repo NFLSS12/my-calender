@@ -187,10 +187,14 @@ def fetch_2027_races():
                     nets.append(cn)
         bc = ', '.join(nets) if nets else 'FOX'
 
+        time_m = re.search(r'(\d{1,2}:\d{2}\s*(?:AM|PM)\s*ET)', c, re.I)
+        race_time = parse_et_time(time_m.group(1)) if time_m else None
+
         races.append({
             'slug': slug,
             'url': f'https://www.indycar.com{lnk_m.group(1)}',
             'race_date': race_date,
+            'race_time': race_time,
             'title': title,
             'location': loc,
             'broadcast': bc,
@@ -228,10 +232,14 @@ def main():
 
         for s_idx, (day_off, hr, mn, s_name, rule, bc) in enumerate(tpl):
             d = r_date + timedelta(days=day_off)
-            dt_utc = et_to_utc(d.year, d.month, d.day, hr, mn)
+            is_official_race_time = (rule == 'indy_race' and r.get('race_time') is not None and day_off == 0)
+            use_hr, use_mn = r['race_time'] if is_official_race_time else (hr, mn)
+            dt_utc = et_to_utc(d.year, d.month, d.day, use_hr, use_mn)
             is_indy500_race = (slug == 'Indianapolis-500' and rule == 'indy_race')
             final_rule = 'indy_500' if is_indy500_race else rule
             final_bc = r['broadcast'] if rule == 'indy_race' else bc
+            time_note = '2027年公式時刻' if is_official_race_time else '2026年スケジュール参考時刻'
+            src_label = 'IndyCar 2027公式' if is_official_race_time else 'IndyCar 2027予想（2026参考）'
 
             events.append({
                 'id': f'indy-2027-r{rd_idx}-{slug.lower()}-{s_idx}',
@@ -245,8 +253,8 @@ def main():
                 'durationRule': final_rule,
                 'location': r['location'],
                 'url': r['url'],
-                'memo': f'放送局: {final_bc}\n{r["title"]} / 2026年スケジュール参考時刻',
-                'source': 'IndyCar 2027予想（2026参考）',
+                'memo': f'放送局: {final_bc}\n{r["title"]} / {time_note}',
+                'source': src_label,
             })
 
     out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'indycar_2027_data.js')
