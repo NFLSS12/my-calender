@@ -15568,7 +15568,7 @@ window.NCAA_2026_EVENTS = [
     "autoStartUtc": "2026-12-17T00:30:00Z",
     "durationRule": "nfl_regular",
     "location": "Hiram Bithorn Stadium (San Juan)",
-    "url": "https://www.espn.com/college-football/game/_/gameId/401932016/south-alabama-fresno-st",
+    "url": "",
     "memo": "放送局: CBSSN\nTransPerfect San Juan Bowl",
     "source": "ESPN NCAA"
   },
