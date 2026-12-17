@@ -1,5 +1,9 @@
 import os
+import hashlib
 import urllib.request
+
+def stable_hash_num(s, mod):
+    return int(hashlib.md5(s.encode('utf-8')).hexdigest()[:8], 16) % mod
 import re
 import json
 import unicodedata
@@ -118,7 +122,7 @@ def fetch_kcfa_top8():
                     dt_jst = datetime(year, month, day, 12, 0, tzinfo=JST)
                     iso = dt_jst.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
                 ev = {
-                    'id': f"kcfa-top8-{year}{month:02d}{day:02d}-{idx}-{abs(hash(title))%10000}",
+                    'id': f"kcfa-top8-{year}{month:02d}{day:02d}-{idx}-{stable_hash_num(title, 10000)}",
                     'category': 'football',
                     'series': '学生アメフト',
                     'season': '2026',
@@ -166,7 +170,7 @@ def fetch_kcfa_playoff():
                 if not iso:
                     iso = datetime(year, month, day, 12, 0, tzinfo=JST).astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
                 ev = {
-                    'id': f"kcfa-po-{year}{month:02d}{day:02d}-{abs(hash(title))%100000}",
+                    'id': f"kcfa-po-{year}{month:02d}{day:02d}-{stable_hash_num(title, 100000)}",
                     'category': 'football',
                     'series': '学生アメフト',
                     'season': '2026',
@@ -204,7 +208,7 @@ def fetch_kcfa_playoff():
                 if not iso:
                     iso = datetime(year, month, day, 12, 0, tzinfo=JST).astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
                 ev = {
-                    'id': f"kcfa-promo-{year}{month:02d}{day:02d}-{abs(hash(title))%100000}",
+                    'id': f"kcfa-promo-{year}{month:02d}{day:02d}-{stable_hash_num(title, 100000)}",
                     'category': 'football',
                     'series': '学生アメフト',
                     'season': '2026',
@@ -289,7 +293,7 @@ def fetch_kansai_div1():
                 iso = datetime(year, cur_month, cur_day, 12, 0, tzinfo=JST).astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
             ev = {
-                'id': f"kansai-div1-{year}{cur_month:02d}{cur_day:02d}-{abs(hash(title+ko_str))%100000}",
+                'id': f"kansai-div1-{year}{cur_month:02d}{cur_day:02d}-{stable_hash_num(title+ko_str, 100000)}",
                 'category': 'football',
                 'series': '学生アメフト',
                 'season': '2026',
