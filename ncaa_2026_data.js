@@ -15586,7 +15586,7 @@ window.NCAA_2026_EVENTS = [
     "durationRule": "nfl_regular",
     "location": "Flagler Credit Union Stadium (Boca Raton)",
     "url": "https://www.espn.com/college-football/game/_/gameId/401874405/uconn-fau",
-    "memo": "放送局: ESPN\nCURE Auto Insurance Boca Raton Bowl",
+    "memo": "放送局: ESPNU\nCURE Auto Insurance Boca Raton Bowl",
     "source": "ESPN NCAA"
   },
   {
