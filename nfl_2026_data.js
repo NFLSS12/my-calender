@@ -4316,7 +4316,7 @@ window.NFL_2026_EVENTS = [
     "autoStartUtc": "2026-12-19T22:00:00Z",
     "durationRule": "nfl_regular",
     "location": "Lincoln Financial Field (Philadelphia)",
-    "url": "https://www.espn.com/nfl/game/_/gameId/401873125/seahawks-eagles",
+    "url": "",
     "memo": "放送局: Fox",
     "source": "ESPN NFL"
   },
