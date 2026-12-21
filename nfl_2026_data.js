@@ -4316,7 +4316,7 @@ window.NFL_2026_EVENTS = [
     "autoStartUtc": "2026-12-19T22:00:00Z",
     "durationRule": "nfl_regular",
     "location": "Lincoln Financial Field (Philadelphia)",
-    "url": "",
+    "url": "https://www.espn.com/nfl/game/_/gameId/401873125/seahawks-eagles",
     "memo": "放送局: Fox",
     "source": "ESPN NFL"
   },
@@ -4466,7 +4466,7 @@ window.NFL_2026_EVENTS = [
     "autoStartUtc": "2026-12-20T21:05:00Z",
     "durationRule": "nfl_regular",
     "location": "State Farm Stadium (Glendale)",
-    "url": "https://www.espn.com/nfl/game/_/gameId/401873135/jets-cardinals",
+    "url": "",
     "memo": "放送局: Fox",
     "source": "ESPN NFL"
   },
@@ -4481,7 +4481,7 @@ window.NFL_2026_EVENTS = [
     "autoStartUtc": "2026-12-20T21:25:00Z",
     "durationRule": "nfl_regular",
     "location": "Allegiant Stadium (Las Vegas)",
-    "url": "https://www.espn.com/nfl/game/_/gameId/401873137/broncos-raiders",
+    "url": "",
     "memo": "放送局: CBS",
     "source": "ESPN NFL"
   },
@@ -4496,7 +4496,7 @@ window.NFL_2026_EVENTS = [
     "autoStartUtc": "2026-12-20T21:25:00Z",
     "durationRule": "nfl_regular",
     "location": "SoFi Stadium (Inglewood)",
-    "url": "https://www.espn.com/nfl/game/_/gameId/401873136/cowboys-rams",
+    "url": "",
     "memo": "放送局: CBS",
     "source": "ESPN NFL"
   },
