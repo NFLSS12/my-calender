@@ -4466,7 +4466,7 @@ window.NFL_2026_EVENTS = [
     "autoStartUtc": "2026-12-20T21:05:00Z",
     "durationRule": "nfl_regular",
     "location": "State Farm Stadium (Glendale)",
-    "url": "",
+    "url": "https://www.espn.com/nfl/game/_/gameId/401873135/jets-cardinals",
     "memo": "放送局: Fox",
     "source": "ESPN NFL"
   },
@@ -4481,7 +4481,7 @@ window.NFL_2026_EVENTS = [
     "autoStartUtc": "2026-12-20T21:25:00Z",
     "durationRule": "nfl_regular",
     "location": "Allegiant Stadium (Las Vegas)",
-    "url": "",
+    "url": "https://www.espn.com/nfl/game/_/gameId/401873137/broncos-raiders",
     "memo": "放送局: CBS",
     "source": "ESPN NFL"
   },
@@ -4496,7 +4496,7 @@ window.NFL_2026_EVENTS = [
     "autoStartUtc": "2026-12-20T21:25:00Z",
     "durationRule": "nfl_regular",
     "location": "SoFi Stadium (Inglewood)",
-    "url": "",
+    "url": "https://www.espn.com/nfl/game/_/gameId/401873136/cowboys-rams",
     "memo": "放送局: CBS",
     "source": "ESPN NFL"
   },
@@ -4526,7 +4526,7 @@ window.NFL_2026_EVENTS = [
     "autoStartUtc": "2026-12-22T01:15:00Z",
     "durationRule": "nfl_regular",
     "location": "Arrowhead Stadium (Kansas City)",
-    "url": "https://www.espn.com/nfl/game/_/gameId/401873139/patriots-chiefs",
+    "url": "",
     "memo": "放送局: ESPN, ABC",
     "source": "ESPN NFL"
   },
