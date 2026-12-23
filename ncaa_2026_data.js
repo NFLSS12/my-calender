@@ -15738,7 +15738,7 @@ window.NCAA_2026_EVENTS = [
     "autoStartUtc": "2026-12-22T22:00:00Z",
     "durationRule": "nfl_regular",
     "location": "Acrisure Bounce House (Orlando)",
-    "url": "https://www.espn.com/college-football/game/_/gameId/401874410/toledo-ga-southern",
+    "url": "",
     "memo": "放送局: ESPN\nStaffDNA Cure Bowl",
     "source": "ESPN NCAA"
   },
