@@ -15738,7 +15738,7 @@ window.NCAA_2026_EVENTS = [
     "autoStartUtc": "2026-12-22T22:00:00Z",
     "durationRule": "nfl_regular",
     "location": "Acrisure Bounce House (Orlando)",
-    "url": "",
+    "url": "https://www.espn.com/college-football/game/_/gameId/401874410/toledo-ga-southern",
     "memo": "放送局: ESPN\nStaffDNA Cure Bowl",
     "source": "ESPN NCAA"
   },
@@ -15752,7 +15752,7 @@ window.NCAA_2026_EVENTS = [
     "eventGroup": "NCAA 2026 Bowls & CFP",
     "title": "Radiance Technologies Independence Bowl: Arizona St vs #22 Washington",
     "isAllDay": false,
-    "autoStartUtc": "2026-12-23T01:30:00Z",
+    "autoStartUtc": "2026-12-23T01:40:00Z",
     "durationRule": "nfl_regular",
     "location": "Independence Stadium (Shreveport)",
     "url": "https://www.espn.com/college-football/game/_/gameId/401874411/arizona-st-washington",
@@ -15789,7 +15789,7 @@ window.NCAA_2026_EVENTS = [
     "autoStartUtc": "2026-12-23T22:30:00Z",
     "durationRule": "nfl_regular",
     "location": "Amon G. Carter Stadium (Fort Worth)",
-    "url": "https://www.espn.com/college-football/game/_/gameId/401874413/utsa-air-force",
+    "url": "",
     "memo": "放送局: ESPN\nLockheed Martin Armed Forces Bowl",
     "source": "ESPN NCAA"
   },
@@ -15806,7 +15806,7 @@ window.NCAA_2026_EVENTS = [
     "autoStartUtc": "2026-12-24T00:30:00Z",
     "durationRule": "nfl_regular",
     "location": "Snapdragon Stadium (San Diego)",
-    "url": "https://www.espn.com/college-football/game/_/gameId/401915245/stanford-oregon-st",
+    "url": "",
     "memo": "放送局: CW\nSan Diego County Credit Union Poinsettia Bowl",
     "source": "ESPN NCAA"
   },
