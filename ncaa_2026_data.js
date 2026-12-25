@@ -15789,7 +15789,7 @@ window.NCAA_2026_EVENTS = [
     "autoStartUtc": "2026-12-23T22:30:00Z",
     "durationRule": "nfl_regular",
     "location": "Amon G. Carter Stadium (Fort Worth)",
-    "url": "",
+    "url": "https://www.espn.com/college-football/game/_/gameId/401874413/utsa-air-force",
     "memo": "放送局: ESPN\nLockheed Martin Armed Forces Bowl",
     "source": "ESPN NCAA"
   },
@@ -15806,7 +15806,7 @@ window.NCAA_2026_EVENTS = [
     "autoStartUtc": "2026-12-24T00:30:00Z",
     "durationRule": "nfl_regular",
     "location": "Snapdragon Stadium (San Diego)",
-    "url": "",
+    "url": "https://www.espn.com/college-football/game/_/gameId/401915245/stanford-oregon-st",
     "memo": "放送局: CW\nSan Diego County Credit Union Poinsettia Bowl",
     "source": "ESPN NCAA"
   },
@@ -15857,7 +15857,7 @@ window.NCAA_2026_EVENTS = [
     "autoStartUtc": "2026-12-25T00:00:00Z",
     "durationRule": "nfl_regular",
     "location": "Clarence T.C. Ching Athletics Complex (Honolulu)",
-    "url": "https://www.espn.com/college-football/game/_/gameId/401874416/san-diego-st-unlv",
+    "url": "",
     "memo": "放送局: ESPN\nSheraton Hawaiʻi Bowl",
     "source": "ESPN NCAA"
   },
@@ -16192,13 +16192,13 @@ window.NCAA_2026_EVENTS = [
     "isTop25": true,
     "isBowl": true,
     "eventGroup": "NCAA 2026 Bowls & CFP",
-    "title": "CFP QF - Rose Bowl: #5 Texas vs #4 Wake Forest",
+    "title": "CFP QF - Rose Bowl Game Pres. by Prudential: #5 Texas vs #4 Wake Forest",
     "isAllDay": false,
     "autoStartUtc": "2027-01-02T01:00:00Z",
     "durationRule": "nfl_regular",
     "location": "Rose Bowl (Pasadena)",
     "url": "https://www.espn.com/college-football/game/_/gameId/401874321/texas-wake-forest",
-    "memo": "放送局: ESPN\nCollege Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential",
+    "memo": "放送局: ESPN\nCollege Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential",
     "source": "ESPN NCAA"
   },
   {
