@@ -4571,7 +4571,7 @@ window.NFL_2026_EVENTS = [
     "autoStartUtc": "2026-12-25T21:30:00Z",
     "durationRule": "nfl_regular",
     "location": "Empower Field at Mile High (Denver)",
-    "url": "https://www.espn.com/nfl/game/_/gameId/401873142/bills-broncos",
+    "url": "",
     "memo": "放送局: Netflix",
     "source": "ESPN NFL"
   },

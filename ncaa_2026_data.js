@@ -15857,7 +15857,7 @@ window.NCAA_2026_EVENTS = [
     "autoStartUtc": "2026-12-25T00:00:00Z",
     "durationRule": "nfl_regular",
     "location": "Clarence T.C. Ching Athletics Complex (Honolulu)",
-    "url": "",
+    "url": "https://www.espn.com/college-football/game/_/gameId/401874416/san-diego-st-unlv",
     "memo": "放送局: ESPN\nSheraton Hawaiʻi Bowl",
     "source": "ESPN NCAA"
   },
