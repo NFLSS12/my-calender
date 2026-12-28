@@ -4601,7 +4601,7 @@ window.NFL_2026_EVENTS = [
     "autoStartUtc": "2026-12-26T21:30:00Z",
     "durationRule": "nfl_regular",
     "location": "Lucas Oil Stadium (Indianapolis)",
-    "url": "",
+    "url": "https://www.espn.com/nfl/game/_/gameId/401873145/bengals-colts",
     "memo": "放送局: NFL Net",
     "source": "ESPN NFL"
   },

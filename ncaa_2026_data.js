@@ -15925,7 +15925,7 @@ window.NCAA_2026_EVENTS = [
     "autoStartUtc": "2026-12-26T22:30:00Z",
     "durationRule": "nfl_regular",
     "location": "Hancock Whitney Stadium (Mobile)",
-    "url": "",
+    "url": "https://www.espn.com/college-football/game/_/gameId/401874420/marshall-c-michigan",
     "memo": "放送局: ESPN\n68 Ventures Bowl",
     "source": "ESPN NCAA"
   },
