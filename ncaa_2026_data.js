@@ -16010,7 +16010,7 @@ window.NCAA_2026_EVENTS = [
     "autoStartUtc": "2026-12-29T22:30:00Z",
     "durationRule": "nfl_regular",
     "location": "Camping World Stadium (Orlando)",
-    "url": "https://www.espn.com/college-football/game/_/gameId/401874425/oklahoma-st-clemson",
+    "url": "",
     "memo": "放送局: ESPN\nPop-Tarts Bowl",
     "source": "ESPN NCAA"
   },

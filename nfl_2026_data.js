@@ -4766,7 +4766,7 @@ window.NFL_2026_EVENTS = [
     "autoStartUtc": "2026-12-29T01:15:00Z",
     "durationRule": "nfl_regular",
     "location": "Ford Field (Detroit)",
-    "url": "",
+    "url": "https://www.espn.com/nfl/game/_/gameId/401873155/giants-lions",
     "memo": "放送局: ESPN, ABC",
     "source": "ESPN NFL"
   },
