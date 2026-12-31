@@ -16010,7 +16010,7 @@ window.NCAA_2026_EVENTS = [
     "autoStartUtc": "2026-12-29T22:30:00Z",
     "durationRule": "nfl_regular",
     "location": "Camping World Stadium (Orlando)",
-    "url": "",
+    "url": "https://www.espn.com/college-football/game/_/gameId/401874425/oklahoma-st-clemson",
     "memo": "放送局: ESPN\nPop-Tarts Bowl",
     "source": "ESPN NCAA"
   },
@@ -16078,7 +16078,7 @@ window.NCAA_2026_EVENTS = [
     "autoStartUtc": "2026-12-31T00:30:00Z",
     "durationRule": "nfl_regular",
     "location": "State Farm Stadium (Glendale)",
-    "url": "https://www.espn.com/college-football/game/_/gameId/401874299/miami-utah",
+    "url": "",
     "memo": "放送局: TNT\nCollege Football Playoff Quarterfinal at the Vrbo Fiesta Bowl",
     "source": "ESPN NCAA"
   },
@@ -16130,7 +16130,7 @@ window.NCAA_2026_EVENTS = [
     "durationRule": "nfl_regular",
     "location": "Allegiant Stadium (Las Vegas)",
     "url": "https://www.espn.com/college-football/game/_/gameId/401874430/usc-ole-miss",
-    "memo": "放送局: ESPN\nLas Vegas Bowl",
+    "memo": "放送局: ESPN\nLas Vegas Bowl Presented by AWM",
     "source": "ESPN NCAA"
   },
   {
