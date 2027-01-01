@@ -4781,7 +4781,7 @@ window.NFL_2026_EVENTS = [
     "autoStartUtc": "2027-01-01T01:15:00Z",
     "durationRule": "nfl_regular",
     "location": "Paycor Stadium (Cincinnati)",
-    "url": "https://www.espn.com/nfl/game/_/gameId/401873156/ravens-bengals",
+    "url": "",
     "memo": "放送局: Prime Video",
     "source": "ESPN NFL"
   },
